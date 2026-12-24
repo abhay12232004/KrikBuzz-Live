@@ -139,8 +139,8 @@ export async function commitBall(matchId, deliveryInput = null) {
 
         if (events.isFirstBallOfOver) {
           await PredictionWindow.updateOne(
-            { matchId, cycle: curCycle, innings: curInnings, over: curOver, status: 'open' },
-            { $set: { status: 'locked' } },
+            { matchId, cycle: curCycle, innings: curInnings, over: curOver },
+            { $set: { status: 'locked' }, $setOnInsert: { entries: 0 } },
             { upsert: true, session }
           );
           windowEvents.push({ cycle: curCycle, innings: curInnings, over: curOver, status: 'locked' });
