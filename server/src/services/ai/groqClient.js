@@ -9,7 +9,11 @@ let client = null;
 function getClient() {
   if (!env.groqApiKey) return null;
   if (!client) {
-    client = new Groq({ apiKey: env.groqApiKey, maxRetries: 0 });
+    client = new Groq({
+      apiKey: env.groqApiKey,
+      maxRetries: 0,
+      fetch: (...args) => globalThis.fetch(...args)
+    });
   }
   return client;
 }
