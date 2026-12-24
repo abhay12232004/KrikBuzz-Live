@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext.jsx';
 import { ToastProvider } from './context/ToastContext.jsx';
@@ -40,11 +41,34 @@ function GuestOnly({ children }) {
   return children;
 }
 
+function RouteTitle() {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    let page = 'Krikbuzz Live';
+    if (pathname === '/') page = 'Krikbuzz Live - Simulated Cricket Match';
+    else if (pathname.startsWith('/match/')) page = 'Live Match | Krikbuzz Live';
+    else if (pathname === '/leaderboard') page = 'Leaderboard | Krikbuzz Live';
+    else if (pathname === '/login') page = 'Log in | Krikbuzz Live';
+    else if (pathname === '/signup') page = 'Sign up | Krikbuzz Live';
+    else if (pathname === '/profile') page = 'Profile | Krikbuzz Live';
+    else if (pathname === '/achievements') page = 'Achievements | Krikbuzz Live';
+    else if (pathname === '/admin') page = 'Admin | Krikbuzz Live';
+    else if (pathname === '/privacy') page = 'Privacy Policy | Krikbuzz Live';
+    else if (pathname === '/terms') page = 'Terms of Use | Krikbuzz Live';
+    else page = 'Page not found | Krikbuzz Live';
+    document.title = page;
+  }, [pathname]);
+
+  return null;
+}
+
 export default function App() {
   return (
     <AuthProvider>
       <ToastProvider>
         <BrowserRouter>
+          <RouteTitle />
           <AppShell>
             <Routes>
               <Route path="/" element={<HomePage />} />
