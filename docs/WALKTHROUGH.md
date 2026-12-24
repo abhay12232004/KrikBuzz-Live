@@ -136,14 +136,21 @@ Socho ek cricket notebook hai jisme har delivery ke liye next page number (`seq`
 
 ---
 
-## 5. Honest Limitations
+## 5. Honest Limitations & Measured Proof
 
-- **Groq free-tier quota:** Rapid chat testing mein `openai/gpt-oss-safeguard-20b` 3 RPM par `429` deta hai (hamara fallback `openai/gpt-oss-20b` kaam karta hai). High-traffic demo ke liye paid tier better hai.
-- **Pub/Sub is non-persistent:** Redis Pub/Sub message drop hone par database replay hi recovery karta hai.
-- **`localStorage` JWT:** XSS vulnerability hone par token read ho sakta hai; production hardening mein HttpOnly cookie better option hota hai.
-- **Short prediction window after early innings end:** Agar innings 6 legal balls se pehle khatam ho, to next innings over 1 window sirf 1 tick ke liye open rehta hai.
-- **Load test evidence:** Hamara claim sirf `scripts/wsLoadTest.js` ke measured output (50 local clients) tak limited hai, 100k nahi.
-- **Render free tier:** 15 minute inactivity par sleep karta hai aur simulator ruk jata hai.
+### Measured results (actual runs on 24 Dec 2026)
+- **Automated suite (`npm --prefix server test`):** `39` tests across `8` suites — `39` passed, `0` failed (`12.46s`). Real MongoDB Atlas + real WebSockets; only the Groq network call was mocked in `chat.test.js` and `ai.test.js`.
+- **WebSocket load test (`scripts/wsLoadTest.js`, 50 clients, 90 s):** `Seq range: 523 .. 558`, `Total gaps: 0`, `Total duplicates: 0`, `Latency p50: 187 ms`, `p95: 596 ms`, `p99: 759 ms`.
+- **Two-instance Redis Pub/Sub + takeover (`ports 4010 & 4011`):** Both instances received identical `[565, 566, 567, 568, 569]`. After killing `test-a`, `test-b` continued delivering `[570, 571, 572, 573, 574]`.
+- **No-Groq fallback (`NODE_ENV=production`, empty `GROQ_API_KEY`):** Ball broadcast succeeded (`seq 1`), commentary fell back to `source: "template"`, chat failed closed with `503`, `/ask` answered from computed stats.
+
+### Honest limitations
+- **Groq free-tier quota:** Rapid chat testing hit `openai/gpt-oss-safeguard-20b` 3 RPM (`429`) and `openai/gpt-oss-20b` hit 100 RPD during repeated tests (our fallback and template paths handled both cleanly). High-traffic evaluation needs a paid Groq tier.
+- **Pub/Sub is non-persistent:** Redis Pub/Sub does not store messages; recovery always relies on MongoDB replay.
+- **`localStorage` JWT:** Exposed if the site ever has an XSS vulnerability.
+- **Short prediction window after early innings end:** Next innings over 1 window can stay open for only 1 tick.
+- **Load test evidence:** Claims are strictly limited to what we measured (`50` local clients for `90s`), not 100k concurrent fans.
+- **Render free tier:** Sleeps after 15 minutes of inactivity, stopping the simulator.
 
 ---
 

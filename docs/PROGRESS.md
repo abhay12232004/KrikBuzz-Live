@@ -1,22 +1,19 @@
 # Krikbuzz Live — Build Progress
 
-Updated by the agent after every phase. Status values: `todo`, `in_progress`, `code_ready_awaiting_keys`, `passed`, `failed`.
-
-## Phases (`docs/IMPLEMENTATION_ROADMAP.md`)
+Updated by the agent after every phase. Status values: `todo`, `in_progress`, `passed`, `failed`.
 
 | Phase | Name | Status | Verification / Notes |
 |---|---|---|---|
-| 0 | Setup | passed | `server/` and `client/` created, `npm install` complete, `server/.env` & `client/.env` configured, `npm run seed` seeded `demo` match & admin, `/api/health` returns `200 { "status": "ok" }`, `vite build` passes |
-| 1 | Auth | passed | Live test against Atlas (no mocks): signup `201` (role stays `fan`), dup `409 EMAIL_TAKEN`, wrong pw `401`, bad JWT `401`, fan simulate `403`, admin login `200`, admin simulate `200` |
-| 2 | Scoring | passed | `tests/scoring.test.js` (pure unit tests, no mocks): 11/11 passed |
-| 3 | Feed | passed | Live Atlas `commitBall`: contiguous `seq` (now past `222` in simulator), history API verified |
-| 4 | Realtime | passed | Live WS + **50-client `wsLoadTest.js`**: `Clients: 50, Seq range: 217..222, Total gaps: 0, Total duplicates: 0, Latency p50: 134 ms, p95: 261 ms, p99: 261 ms` |
-| 4.5 | Early deploy | todo | Owner step (not requested now) |
-| 5 | Predictions | passed | Live Atlas tx (no mocks): open window `201`, dup `409 ALREADY_PREDICTED`, late `409 PREDICTION_LOCKED`, idempotent `evaluateWindow` (re-run adds 0 points) |
-| 6 | Achievements | passed | Live Atlas (no mocks): 5th exact unlocks `KING` once; re-run returns 0 new unlocks |
-| 7 | Chat | passed | Live Atlas + Groq (no mocks): abusive `422 MESSAGE_REJECTED` (absent from `GET /chat`), safeguard 429 fallback to `openai/gpt-oss-20b`, rate limit `429` |
-| 8 | AI | passed | Groq `/openai/v1/models` verified all 3 models; commentary 799 ms; `/ask` grounded 1137 ms & exact refusal; **G2 innings summaries saved live with `source: "ai"`** (cycle 4 inn 1: 388 ms, cycle 5 inn 2: 509 ms) |
-| 9 | Frontend | passed | All 11 routes built with loading/empty/error states, Home SVG pitch & ball illustration, larger ScoreHeader, RecentBalls ring, `favicon.svg?v=2`, per-route `document.title`. Browser screenshot verification in progress |
-| 10 | Redis | passed (pub/sub) | `REDIS_URL` is set; `Redis PING: PONG`; two subscribers (`Instance A` & `Instance B`) received published event once each (`999999`) |
-| 11 | Audit (local) | passed (local) | `npm test` 18/18 passed, `wsLoadTest.js` 50 clients 0 gaps/0 dupes/p95 261 ms, security audit clean (0 tracked `.env`, 0 secrets in git history, CORS limited to `CLIENT_ORIGINS`, 0 token/password logs) |
-| 12 | Walkthrough prep | passed | `docs/WALKTHROUGH.md` written in Hinglish (`explain-hinglish` skill) with 20-min script, click-by-click demo, 30 Q&A matching actual code, honest limitations |
+| 0 | Setup | passed | `server/` & `client/` installed, `.env` ignored, `npm run seed` ok, `/api/health` 200 |
+| 1 | Auth | passed | `auth.test.js` (real Atlas): 6/6 passed (dup 409, wrong pw 401, bad JWT 401, role ignored, fan 403, admin 200) |
+| 2 | Scoring | passed | `scoring.test.js` (pure unit): 11/11 passed |
+| 3 | Feed | passed | `feed_replay.test.js` (real Atlas): unique increasing `seq`, restart continues, `scoreAfter` matches |
+| 4 | Realtime | passed | `feed_replay.test.js` replay + race test passed; **50-client 90s `wsLoadTest.js`**: 0 gaps, 0 dupes, p50 187 ms, p95 596 ms, p99 759 ms |
+| 5 | Predictions | passed | `prediction.test.js` (real Atlas tx): 201, dup 409, late 409, exact 10/near 3/miss 0, void, idempotent eval, unique ranks |
+| 6 | Achievements | passed | `prediction.test.js` (real Atlas): 5th exact unlocks `KING` once; near miss ignored |
+| 7 | Chat | passed | `chat.test.js` (real Atlas, mocked Groq fetch): empty 400, abusive 422 not stored, timeout 503 not stored, 6th in 10s 429 + `Retry-After` |
+| 8 | AI | passed | `ai.test.js` (real Atlas + WS, mocked Groq 5s delay): ball broadcasts first, `/ask` grounded/refusal/injection, G2 one summary with 3 highlights; no-Groq fallback test passed (`template`, chat `503`, `/ask` computed) |
+| 9 | Frontend | passed | All 11 routes built, `favicon.svg?v=2`, per-route `document.title`, Home SVG pitch illustration, `vite build` 15.43s |
+| 10 | Redis | passed | Two instances (`4010` & `4011`, same `REDIS_URL`) delivered identical `[565..569]`; killed `test-a`, `test-b` delivered `[570..574]` |
+| 11 | Audit & deploy prep | passed (local) | `npm test` 39/39 passed, `docs/DEPLOY_CHECKLIST.md` written, security audit clean (0 tracked `.env`, 0 secrets in git history, CORS limited to `CLIENT_ORIGINS`) |
+| 12 | Walkthrough | passed | `docs/WALKTHROUGH.md` updated with measured latency, test counts, 30 Q&A, honest limitations |
