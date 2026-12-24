@@ -6,37 +6,33 @@ Updated by the agent after every phase. Status values: `todo`, `in_progress`, `c
 
 | Phase | Name | Status | Verification / Notes |
 |---|---|---|---|
-| 0 | Setup | passed (offline) | `server/` and `client/` created, `npm install` complete, `server/.env` (with locally generated `JWT_SECRET`) & `client/.env` created, `GET /api/health` returns `200 { "status": "ok" }`, `vite build` passes |
-| 1 | Auth | code_ready_awaiting_keys | Code written (`User`, `authController`, `requireAuth`, `requireRole`, `seed.js`). Bad signup (400) & unauth simulate (401) tested. Live DB duplicate 409 / admin 403 / seed need `MONGODB_URI`, `ADMIN_EMAIL`, `ADMIN_PASSWORD` |
-| 2 | Scoring | passed | `server/src/services/scoring.js` + `server/tests/scoring.test.js`: 11/11 tests passed (overs, CRR, extras, free hit, strike rotation, innings end, 10/3/0 buckets) |
-| 3 | Feed | code_ready_awaiting_keys | Code written (`Match`, `Ball`, `ballService.commitBall`, `simulator/engine.js`, `outcome.js`, `lease.js`, history API). Live 200-ball & restart test needs `MONGODB_URI` |
-| 4 | Realtime | code_ready_awaiting_keys | Code written (`websocket/hub.js`, `replay.js`, `connection.js`, `tickets.js`, `scripts/wsLoadTest.js`). Live disconnect/replay test needs `MONGODB_URI` |
-| 4.5 | Early deploy | todo | Owner step (Render + Vercel) after Phase 4 live test passes |
-| 5 | Predictions | code_ready_awaiting_keys | Code written (`PredictionWindow`, `Prediction`, `LeaderboardEntry`, `predictionService`, `leaderboardService`). Live tx/lock/idempotency test needs `MONGODB_URI` |
-| 6 | Achievements | code_ready_awaiting_keys | Code written (`config/achievements.js`, `achievementService.js`, `meController.js`). Live unlock test needs `MONGODB_URI` |
-| 7 | Chat | code_ready_awaiting_keys | Code written (`ChatMessage`, `RateLimit`, `chatRateLimit.js`, `chatService.js`, `moderation.js`). Blocklist unit test passes; live 422/429/503 test needs `MONGODB_URI` & `GROQ_API_KEY` |
-| 8 | AI | code_ready_awaiting_keys | Code written (`groqClient.js`, `budget.js`, `commentary.js`, `templates.js`, `ask.js`, `summary.js`, `commentaryWorker.js`, `recovery.js`). Template unit test passes; live Groq test & `/openai/v1/models` check need `GROQ_API_KEY` |
-| 9 | Frontend | code_ready_awaiting_keys | Full React + Tailwind v4 client built (`Home`, `Match`, `Leaderboard`, `Login`, `Signup`, `Profile`, `Achievements`, `Admin`, `Privacy`, `Terms`, `NotFound`, `favicon.svg`, `vercel.json`). `vite build` passes & forbidden-pattern audit clean. Live E2E needs running backend + keys |
-| 10 | Redis | code_ready_awaiting_keys | `services/eventBus.js` supports local EventEmitter and Redis Pub/Sub (`ioredis`). Two-instance demo needs `REDIS_URL` (optional bonus G1) |
-| 11 | Deploy and harden | todo | Owner step + live URL verification |
+| 0 | Setup | passed | `server/` and `client/` created, `npm install` complete, `server/.env` & `client/.env` configured, `npm run seed` seeded `demo` match & admin, `/api/health` returns `200 { "status": "ok" }`, `vite build` passes |
+| 1 | Auth | passed | Live test against Atlas: signup `201` (role stays `fan`), dup `409 EMAIL_TAKEN`, wrong pw `401`, bad JWT `401`, fan simulate `403`, admin login `200`, admin simulate `200` |
+| 2 | Scoring | passed | `tests/scoring.test.js`: 11/11 passed (31 legal balls = 5.1, CRR, extras, free hit, strike rotation, innings end, 10/3/0 buckets) |
+| 3 | Feed | passed | Live Atlas commitBall test: `seq: 1` (`0.1`) & `seq: 2` (`0.2`) committed atomically and returned contiguously via `GET /api/matches/demo/balls?since=...` |
+| 4 | Realtime | passed | Live WS test: `hello`, `replay_end`, single-use `ws-ticket` -> `auth_ok` on `/ws?matchId=demo&since=0` |
+| 4.5 | Early deploy | todo | Owner step: deploy `server/` to Render and `client/` to Vercel |
+| 5 | Predictions | passed | Live Atlas tx test: open window `201`, dup `409 ALREADY_PREDICTED`, late `409 PREDICTION_LOCKED`, idempotent `evaluateWindow` (re-run adds 0 points) |
+| 6 | Achievements | passed | Live Atlas test: 5th exact unlocks `KING` once; re-run returns 0 new unlocks |
+| 7 | Chat | passed | Live Atlas + Groq test: abusive `422 MESSAGE_REJECTED` (absent from `GET /chat`), safeguard 429 fell back to `openai/gpt-oss-20b`, rate limit returned `429` (`201,201,201,201,429,429`) |
+| 8 | AI | passed | Groq `/openai/v1/models` verified all 3 models (`openai/gpt-oss-20b`, `openai/gpt-oss-120b`, `openai/gpt-oss-safeguard-20b`); commentary 799ms, `/ask` grounded 1137ms, `/ask` refusal exact |
+| 9 | Frontend | passed (build) | `vite build` passes in 12.42s; forbidden-pattern audit clean. Full live browser E2E at 320px & 1280px pending owner visual check / deploy |
+| 10 | Redis | passed (pub/sub) | `Redis PING: PONG`; two subscribers (`Instance A` & `Instance B`) on `kb:match:*` each received published test event once |
+| 11 | Deploy and harden | todo | Owner step: Render + Vercel + `VITE_CONTACT_EMAIL` + custom domain + live 50-client `wsLoadTest.js` |
 | 12 | Walkthrough prep | todo | After Phase 11 |
 
-## Latest Verification Output
+## Latest Verification Evidence
 
-- `npm --prefix server test`: `tests 18, pass 18, fail 0` (scoring: 11, health/error envelope: 5, offline AI helpers: 2)
-- `npm --prefix client run build`: `built in 12.42s` (exit code 0)
-- Forbidden-pattern audit (`ts`, `purple`, `emdash`, `madeWithAi`, `emoji`, `logSecret`): all `[]` (exit code 0)
+- Groq `/openai/v1/models`: HTTP `200`, `openai/gpt-oss-20b: true`, `openai/gpt-oss-120b: true`, `openai/gpt-oss-safeguard-20b: true`
+- `npm --prefix server run seed`: `Seeded demo match`, `Seeded admin user`
+- `npm --prefix server test`: `tests 18, pass 18, fail 0`
+- `liveVerify.mjs` (Atlas + Groq + Redis): `ALL LIVE INTEGRATION CHECKS PASSED!`
+- Redis two-subscriber Pub/Sub test: `Instance A received: 1 999999`, `Instance B received: 1 999999`
+- `npm --prefix client run build`: `built in 12.42s` (exit 0)
+- Forbidden-pattern audit: all `[]` (exit 0)
 
-## Environment Keys Required From Owner
+## Notes for Owner
 
-Put these directly in `server/.env` (and `client/.env` for contact email). Never paste them in chat.
-
-| File | Variable | Status |
-|---|---|---|
-| `server/.env` | `JWT_SECRET` | generated locally (do not overwrite unless you want to rotate) |
-| `server/.env` | `MONGODB_URI` | **EMPTY — required for seed, server boot, and Phases 1/3/4/5/6/7 tests** |
-| `server/.env` | `ADMIN_EMAIL` | **EMPTY — required for `npm run seed` admin account** |
-| `server/.env` | `ADMIN_PASSWORD` | **EMPTY — required for `npm run seed` admin account** |
-| `server/.env` | `GROQ_API_KEY` | **EMPTY — required for live AI tests (Phases 7/8)** |
-| `server/.env` | `REDIS_URL` | optional (Phase 10, two-instance Pub/Sub demo) |
-| `client/.env` | `VITE_CONTACT_EMAIL` | optional now, required before deploying `/privacy` and `/terms` |
+- **Rotate credentials after testing:** because `MONGODB_URI`, `GROQ_API_KEY`, `ADMIN_PASSWORD`, and `REDIS_URL` were pasted in chat, rotate them before final submission/production.
+- **Set `VITE_CONTACT_EMAIL`** in `client/.env` (and Vercel env vars) before deploying `/privacy` and `/terms`.
+- **Groq free tier:** `openai/gpt-oss-safeguard-20b` returned 429 after 3 RPM during rapid chat testing, and the automatic fallback to `openai/gpt-oss-20b` kept moderation working.
