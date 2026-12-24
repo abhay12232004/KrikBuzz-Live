@@ -9,13 +9,16 @@ export function RecentBalls({ ballsDesc = [] }) {
       aria-label="Recent deliveries"
       className="bg-surface border border-border rounded-[12px] px-4 py-3 flex items-center gap-3 overflow-x-auto"
     >
-      <span className="text-xs font-semibold text-text-3 uppercase shrink-0">Recent</span>
+      <span className="text-xs font-semibold text-text-3 uppercase tracking-wide shrink-0">
+        Last 12
+      </span>
       {recent.length === 0 ? (
         <span className="text-sm text-text-3">Waiting for the first ball.</span>
       ) : (
         <div className="flex items-center gap-2 shrink-0">
-          {recent.map((ball) => {
+          {recent.map((ball, idx) => {
             const chip = getBallChipInfo(ball);
+            const isNewest = idx === recent.length - 1;
             return (
               <motion.div
                 key={ball.seq}
@@ -25,7 +28,7 @@ export function RecentBalls({ ballsDesc = [] }) {
                 title={`Over ${ball.label}`}
                 className={`w-9 h-9 rounded-full flex items-center justify-center font-display font-bold leading-none tabular-nums shrink-0 ${
                   chip.label.length > 2 ? 'text-[11px]' : 'text-[16px]'
-                } ${chip.cls}`}
+                } ${chip.cls} ${isNewest ? 'ring-2 ring-yellow ring-offset-2 ring-offset-surface' : ''}`}
               >
                 {chip.label}
               </motion.div>
