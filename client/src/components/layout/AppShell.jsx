@@ -12,7 +12,7 @@ export function AppShell({ children }) {
         Skip to content
       </a>
       <Navbar />
-      <main id="main" className="flex-1 max-w-[1280px] w-full mx-auto px-4 md:px-6 lg:px-8 py-5">
+      <main id="main" className="flex-1 max-w-[1280px] w-full mx-auto px-4 md:px-6 lg:px-8 py-6 lg:py-8">
         {children}
       </main>
       <Footer />

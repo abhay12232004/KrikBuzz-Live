@@ -53,7 +53,7 @@ export function MatchPage() {
   };
 
   return (
-    <div className="flex flex-col gap-4 lg:gap-5">
+    <div className="flex flex-col gap-5 lg:gap-6">
       <div className="sr-only" aria-live="polite" aria-atomic="true">
         {m.announcement}
       </div>

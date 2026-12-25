@@ -7,15 +7,15 @@ export function RecentBalls({ ballsDesc = [] }) {
   return (
     <section
       aria-label="Recent deliveries"
-      className="bg-surface border border-border rounded-[12px] px-4 py-3 flex items-center gap-3 overflow-x-auto"
+      className="bg-surface surface-elevated border border-border rounded-[12px] px-4 py-3.5 flex items-center gap-3.5 overflow-x-auto"
     >
-      <span className="text-xs font-semibold text-text-3 uppercase tracking-wide shrink-0">
+      <span className="text-[11px] font-semibold text-text-3 uppercase tracking-[0.08em] shrink-0">
         Last 12
       </span>
       {recent.length === 0 ? (
         <span className="text-sm text-text-3">Waiting for the first ball.</span>
       ) : (
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex items-center gap-2.5 shrink-0">
           {recent.map((ball, idx) => {
             const chip = getBallChipInfo(ball);
             const isNewest = idx === recent.length - 1;

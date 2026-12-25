@@ -34,8 +34,8 @@ export function LoginPage() {
   };
 
   return (
-    <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 bg-surface border border-border rounded-[12px] overflow-hidden mt-4">
-      <div className="hidden md:flex flex-col justify-between p-8 bg-bg border-r border-border">
+    <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 bg-surface surface-elevated border border-border rounded-[12px] overflow-hidden mt-4">
+      <div className="hidden md:flex flex-col justify-between p-8 bg-bg editorial-grid border-r border-border">
         <Logo />
         <ul className="flex flex-col gap-3 text-sm text-text-2">
           <li>Real-time simulated cricket score under one second.</li>

@@ -24,14 +24,14 @@ export function ScoreHeader({
   return (
     <section
       aria-label="Live scoreboard"
-      className="bg-surface border border-border border-t-[3px] border-t-yellow rounded-[12px] p-4 lg:p-6 pitch-header flex flex-col gap-4"
+      className="bg-surface surface-elevated border border-border border-t-[3px] border-t-yellow rounded-[12px] p-5 lg:p-7 pitch-header flex flex-col gap-5"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-2">
           <Tag variant={isLive ? 'live' : 'paused'}>{isLive ? 'LIVE' : 'PAUSED'}</Tag>
           <Tag variant="simulated">Simulated match</Tag>
-          <span className="text-sm text-text-2 tabular-nums">
-            Cycle {scoreboard.cycle}, Innings {scoreboard.innings}
+          <span className="text-xs font-semibold uppercase tracking-[0.06em] text-text-3 tabular-nums">
+            Cycle {scoreboard.cycle} / Innings {scoreboard.innings}
           </span>
         </div>
         {connState === 'live' || connState === 'connecting' || connState === 'replaying' ? (
@@ -53,35 +53,35 @@ export function ScoreHeader({
         />
       )}
 
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
         <div className="md:col-span-5">
-          <div className="flex items-center gap-2">
-            <span className="font-display text-[20px] lg:text-[26px] font-semibold text-text leading-[1.2]">
+          <div className="flex items-center gap-2.5">
+            <span className="font-display text-[22px] lg:text-[28px] font-semibold tracking-[-0.01em] text-text leading-[1.15]">
               {battingName}
             </span>
-            <span className="text-[11px] font-semibold text-yellow uppercase tracking-wider border border-yellow rounded-[4px] px-1.5 py-[1px]">
+            <span className="text-[11px] font-semibold text-yellow uppercase tracking-[0.06em] border border-yellow rounded-[4px] px-1.5 py-[1px]">
               Batting
             </span>
           </div>
           <motion.div
             key={`${scoreboard.runs}-${scoreboard.wickets}`}
-            initial={{ backgroundColor: 'rgba(255, 201, 60, 0.28)' }}
-            animate={{ backgroundColor: 'rgba(255, 201, 60, 0)' }}
+            initial={{ backgroundColor: 'rgba(234, 170, 0, 0.25)' }}
+            animate={{ backgroundColor: 'rgba(234, 170, 0, 0)' }}
             transition={{ duration: 0.25, ease: 'easeOut' }}
-            className="inline-block rounded-[6px] px-1.5 -mx-1.5 mt-1"
+            className="inline-block rounded-[6px] px-1.5 -mx-1.5 mt-1.5"
           >
-            <span className="font-display text-[52px] lg:text-[72px] font-bold leading-none text-text tabular-nums">
+            <span className="font-display text-[54px] lg:text-[76px] font-bold tracking-[-0.02em] leading-none text-text tabular-nums">
               {scoreboard.runs}/{scoreboard.wickets}
             </span>
           </motion.div>
         </div>
 
-        <div className="md:col-span-4 flex flex-col gap-1 md:text-center md:border-x md:border-border md:px-4">
-          <div className="font-display text-[24px] lg:text-[30px] font-bold text-text tabular-nums leading-tight">
+        <div className="md:col-span-4 flex flex-col gap-1.5 md:text-center md:border-x md:border-border/80 md:px-5">
+          <div className="font-display text-[26px] lg:text-[32px] font-bold text-text tabular-nums leading-tight">
             Overs {scoreboard.overs}
           </div>
           <div className="text-sm text-text-2 tabular-nums">
-            CRR <span className="text-text font-semibold">{Number(scoreboard.runRate || 0).toFixed(2)}</span>
+            CRR <span className="text-yellow font-semibold">{Number(scoreboard.runRate || 0).toFixed(2)}</span>
             {' '}({scoreboard.legalBalls} legal balls)
           </div>
           {need !== null && (
@@ -95,15 +95,15 @@ export function ScoreHeader({
           <div className="font-display text-[20px] lg:text-[24px] font-semibold text-text-2 leading-[1.2]">
             {bowlingName}
           </div>
-          <div className="text-xs font-medium text-text-3 uppercase tracking-wide mt-1">
+          <div className="text-[11px] font-semibold text-text-3 uppercase tracking-[0.08em] mt-1">
             Bowling
           </div>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2">
-        <div className="rounded-[8px] bg-surface-2/80 border border-border px-3 py-2.5 flex flex-col gap-0.5">
-          <span className="text-text-3 text-[11px] font-semibold uppercase tracking-wide">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+        <div className="rounded-[8px] bg-surface-2 surface-elevated border border-border px-3.5 py-3 flex flex-col gap-1">
+          <span className="text-text-3 text-[11px] font-semibold uppercase tracking-[0.08em]">
             Striker
           </span>
           <div className="flex items-baseline justify-between gap-2">
@@ -116,8 +116,8 @@ export function ScoreHeader({
           </div>
         </div>
 
-        <div className="rounded-[8px] bg-surface-2/60 border border-border px-3 py-2.5 flex flex-col gap-0.5">
-          <span className="text-text-3 text-[11px] font-semibold uppercase tracking-wide">
+        <div className="rounded-[8px] bg-surface-2/80 surface-elevated border border-border px-3.5 py-3 flex flex-col gap-1">
+          <span className="text-text-3 text-[11px] font-semibold uppercase tracking-[0.08em]">
             Non-striker
           </span>
           <div className="flex items-baseline justify-between gap-2">
@@ -130,15 +130,15 @@ export function ScoreHeader({
           </div>
         </div>
 
-        <div className="rounded-[8px] bg-surface-2/60 border border-border px-3 py-2.5 flex flex-col gap-0.5">
-          <span className="text-text-3 text-[11px] font-semibold uppercase tracking-wide">
+        <div className="rounded-[8px] bg-surface-2/80 surface-elevated border border-border px-3.5 py-3 flex flex-col gap-1">
+          <span className="text-text-3 text-[11px] font-semibold uppercase tracking-[0.08em]">
             Bowler
           </span>
           <div className="flex items-baseline justify-between gap-2">
             <span className="text-text text-sm font-medium truncate">
               {scoreboard.bowler?.name}
             </span>
-            <span className="text-blue-text text-sm font-semibold tabular-nums shrink-0">
+            <span className="text-text-2 text-sm font-semibold tabular-nums shrink-0">
               {scoreboard.bowler?.overs}-{scoreboard.bowler?.runs}-{scoreboard.bowler?.wickets}
             </span>
           </div>
