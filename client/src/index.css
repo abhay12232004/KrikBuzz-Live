@@ -163,7 +163,8 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .bg-corner-tl,
   .bg-corner-tr,
-  .bg-corner-br {
+  .bg-corner-br,
+  .bg-corner-bl {
     animation: none !important;
   }
   *,
