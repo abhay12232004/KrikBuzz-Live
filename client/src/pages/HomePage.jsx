@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowUpRight, ChevronRight, Radio, Target, MessageSquare } from 'lucide-react';
 import { Tag } from '../components/ui/Tag.jsx';
 import { Card } from '../components/ui/Card.jsx';
+import { TeamCrest } from '../components/ui/TeamCrest.jsx';
 import { Skeleton } from '../components/ui/Skeleton.jsx';
 import { EmptyState } from '../components/ui/EmptyState.jsx';
 import { ErrorState } from '../components/ui/ErrorState.jsx';
@@ -22,32 +23,6 @@ function HeroArtwork() {
         className="pointer-events-none absolute inset-0 shadow-[inset_0_0_24px_rgba(20,5,18,0.65)]"
       />
     </div>
-  );
-}
-
-function BatterBackdropSvg() {
-  return (
-    <svg
-      viewBox="0 0 180 150"
-      aria-hidden="true"
-      className="pointer-events-none absolute right-2 bottom-0 h-full w-auto opacity-30"
-    >
-      <defs>
-        <radialGradient id="cardGlow" cx="75%" cy="60%" r="65%">
-          <stop offset="0%" stopColor="#DDE3E8" stopOpacity="0.30" />
-          <stop offset="55%" stopColor="#3A0F34" stopOpacity="0.22" />
-          <stop offset="100%" stopColor="#140512" stopOpacity="0" />
-        </radialGradient>
-      </defs>
-      <rect width="180" height="150" fill="url(#cardGlow)" />
-      {/* Vector batter silhouette */}
-      <g fill="#160514" stroke="#EAAA00" strokeOpacity="0.35" strokeWidth="1">
-        <circle cx="118" cy="44" r="9" />
-        <path d="M106 58 L130 56 L136 86 L124 94 L128 134 L118 134 L114 98 L104 134 L94 134 L102 90 Z" />
-        <path d="M108 62 L84 44 L90 38 L114 56 Z" />
-        <rect x="64" y="18" width="6" height="34" rx="2" transform="rotate(-38 64 18)" fill="#EAAA00" fillOpacity="0.7" />
-      </g>
-    </svg>
   );
 }
 
@@ -159,36 +134,55 @@ export function HomePage() {
 
         {!loading && !error && matches.length > 0 && (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            {matches.map((m) => (
-              <Link
-                key={m.id}
-                to={`/match/${m.id}`}
-                className="relative overflow-hidden group bg-surface/85 backdrop-blur-md border card-marigold-glow hover:bg-surface-2/60 rounded-[12px] p-5 lg:p-6 flex flex-col gap-3.5 transition-all duration-200"
-              >
-                <BatterBackdropSvg />
-                <div className="relative z-10 flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <Tag variant={m.status === 'live' ? 'live' : 'paused'} liveDot={m.status === 'live'}>
-                      {m.status === 'live' ? 'LIVE' : 'PAUSED'}
-                    </Tag>
-                    <Tag variant="simulated">Simulated match</Tag>
+            {matches.map((m) => {
+              const teamA = m.teams?.[0] || { code: 'MUM', name: 'Mumbai Monsoons' };
+              const teamB = m.teams?.[1] || { code: 'DEL', name: 'Delhi Comets' };
+              return (
+                <Link
+                  key={m.id}
+                  to={`/match/${m.id}`}
+                  className="relative overflow-hidden group bg-surface/85 backdrop-blur-md border card-marigold-glow hover:bg-surface-2/60 rounded-[12px] p-5 lg:p-6 flex flex-col gap-4 transition-all duration-200"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <Tag variant={m.status === 'live' ? 'live' : 'paused'} liveDot={m.status === 'live'}>
+                        {m.status === 'live' ? 'LIVE' : 'PAUSED'}
+                      </Tag>
+                      <Tag variant="simulated">Simulated match</Tag>
+                    </div>
+                    <span className="text-xs font-semibold text-text-2 tabular-nums inline-flex items-center gap-1">
+                      Seq {m.lastSeq ?? 0}
+                      <ArrowUpRight className="w-3.5 h-3.5 text-yellow" aria-hidden="true" />
+                    </span>
                   </div>
-                  <span className="text-xs font-semibold text-text-2 tabular-nums inline-flex items-center gap-1">
-                    Seq {m.lastSeq ?? 0}
-                    <ArrowUpRight className="w-3.5 h-3.5 text-yellow" aria-hidden="true" />
-                  </span>
-                </div>
-                <div className="relative z-10 font-display text-[24px] lg:text-[26px] font-semibold tracking-[-0.01em] text-text leading-tight">
-                  {m.teams?.map((t) => t.name).join(' vs ') || m.title}
-                </div>
-                <div className="relative z-10 flex items-baseline gap-3 tabular-nums pt-1">
-                  <span className="font-display text-[36px] font-bold text-yellow leading-none">
-                    {m.score?.battingTeam} {m.score?.runs ?? 0}/{m.score?.wickets ?? 0}
-                  </span>
-                  <span className="text-sm text-text-2">Overs {m.score?.overs || '0.0'}</span>
-                </div>
-              </Link>
-            ))}
+
+                  <div className="flex flex-wrap items-center gap-3">
+                    <div className="inline-flex items-center gap-2">
+                      <TeamCrest code={teamA.code} size="md" />
+                      <span className="font-display text-[20px] lg:text-[22px] font-semibold text-text leading-tight">
+                        {teamA.name}
+                      </span>
+                    </div>
+                    <span className="text-xs font-bold uppercase tracking-[0.08em] text-text-3 px-1.5 py-0.5 rounded-[4px] bg-surface-2 border border-border">
+                      vs
+                    </span>
+                    <div className="inline-flex items-center gap-2">
+                      <TeamCrest code={teamB.code} size="md" />
+                      <span className="font-display text-[20px] lg:text-[22px] font-semibold text-text leading-tight">
+                        {teamB.name}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="flex items-baseline gap-3 tabular-nums pt-1 border-t border-border/60">
+                    <span className="font-display text-[36px] font-bold text-yellow leading-none">
+                      {m.score?.battingTeam} {m.score?.runs ?? 0}/{m.score?.wickets ?? 0}
+                    </span>
+                    <span className="text-sm text-text-2">Overs {m.score?.overs || '0.0'}</span>
+                  </div>
+                </Link>
+              );
+            })}
           </div>
         )}
       </section>

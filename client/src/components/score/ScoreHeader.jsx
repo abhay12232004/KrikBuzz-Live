@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { Tag } from '../ui/Tag.jsx';
+import { TeamCrest } from '../ui/TeamCrest.jsx';
 import { ConnectionStatus } from './ConnectionStatus.jsx';
 import { getTeamName } from '../../utils/format.js';
 
@@ -56,6 +57,7 @@ export function ScoreHeader({
       <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
         <div className="md:col-span-5">
           <div className="flex items-center gap-2.5">
+            <TeamCrest code={scoreboard.battingTeam} size="md" />
             <span className="font-display text-[22px] lg:text-[28px] font-semibold tracking-[-0.01em] text-text leading-[1.15]">
               {battingName}
             </span>
@@ -91,11 +93,14 @@ export function ScoreHeader({
           )}
         </div>
 
-        <div className="md:col-span-3 md:text-right">
-          <div className="font-display text-[20px] lg:text-[24px] font-semibold text-text-2 leading-[1.2]">
-            {bowlingName}
+        <div className="md:col-span-3 md:text-right flex md:flex-col md:items-end justify-between gap-2">
+          <div className="inline-flex items-center gap-2.5">
+            <span className="font-display text-[20px] lg:text-[24px] font-semibold text-text-2 leading-[1.2]">
+              {bowlingName}
+            </span>
+            <TeamCrest code={scoreboard.bowlingTeam} size="sm" />
           </div>
-          <div className="text-[11px] font-semibold text-text-3 uppercase tracking-[0.08em] mt-1">
+          <div className="text-[11px] font-semibold text-text-3 uppercase tracking-[0.08em]">
             Bowling
           </div>
         </div>
