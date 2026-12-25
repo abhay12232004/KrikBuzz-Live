@@ -1,19 +1,19 @@
 @import "tailwindcss";
 
 @theme {
-  --color-bg: #160514;
-  --color-surface: #240921;
+  --color-bg: #140512;
+  --color-surface: #21081E;
   --color-surface-2: #3A0F34;
-  --color-border: #54214C;
-  --color-border-strong: #8B5A83;
-  --color-text: #EDF1F4;
+  --color-border: #4A1C43;
+  --color-border-strong: #7D4C76;
+  --color-text: #FFFFFF;
   --color-text-2: #DDE3E8;
-  --color-text-3: #A8B3BE;
+  --color-text-3: #B8C2CC;
   --color-crimson: #C81E4B;
   --color-crimson-hover: #A5153C;
   --color-crimson-text: #FF85A6;
   --color-blue: #4A6378;
-  --color-blue-text: #DDE3E8;
+  --color-blue-text: #FFFFFF;
   --color-yellow: #EAAA00;
   --color-marigold-hover: #F5B818;
   --color-success: #3DD68C;
@@ -48,21 +48,21 @@ body {
 }
 
 .surface-elevated {
-  box-shadow: inset 0 1px 0 rgba(221, 227, 232, 0.1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
 .card-marigold-glow {
-  border-color: rgba(234, 170, 0, 0.72);
+  border-color: rgba(234, 170, 0, 0.58);
   box-shadow:
-    inset 0 1px 0 rgba(255, 228, 150, 0.18),
-    0 0 28px rgba(234, 170, 0, 0.14),
-    0 12px 32px rgba(0, 0, 0, 0.45);
+    inset 0 1px 0 rgba(255, 240, 190, 0.14),
+    0 0 18px rgba(234, 170, 0, 0.09),
+    0 10px 28px rgba(0, 0, 0, 0.42);
 }
 
 .editorial-grid {
   background-image: linear-gradient(
     to right,
-    rgba(221, 227, 232, 0.04) 1px,
+    rgba(255, 255, 255, 0.035) 1px,
     transparent 1px
   );
   background-size: 96px 100%;
@@ -73,8 +73,8 @@ body {
     90deg,
     transparent 0%,
     transparent 49.6%,
-    rgba(221, 227, 232, 0.05) 49.6%,
-    rgba(221, 227, 232, 0.05) 50.4%,
+    rgba(255, 255, 255, 0.04) 49.6%,
+    rgba(255, 255, 255, 0.04) 50.4%,
     transparent 50.4%
   );
 }
@@ -82,68 +82,66 @@ body {
 @keyframes floodlightSweepA {
   0% {
     transform: translate3d(0, 0, 0) scale(1);
-    opacity: 0.85;
+    opacity: 0.72;
   }
   50% {
-    transform: translate3d(2.5%, 2%, 0) scale(1.06);
-    opacity: 1;
+    transform: translate3d(2%, 1.5%, 0) scale(1.04);
+    opacity: 0.88;
   }
   100% {
-    transform: translate3d(-1.5%, 1%, 0) scale(0.98);
-    opacity: 0.88;
+    transform: translate3d(-1%, 0.5%, 0) scale(0.98);
+    opacity: 0.75;
   }
 }
 
 @keyframes floodlightSweepB {
   0% {
     transform: translate3d(0, 0, 0) scale(1);
-    opacity: 0.8;
+    opacity: 0.68;
   }
   50% {
-    transform: translate3d(-3%, -2%, 0) scale(1.08);
-    opacity: 0.98;
+    transform: translate3d(-2%, -1.5%, 0) scale(1.05);
+    opacity: 0.84;
   }
   100% {
-    transform: translate3d(1.5%, -1%, 0) scale(0.97);
-    opacity: 0.84;
+    transform: translate3d(1%, -1%, 0) scale(0.97);
+    opacity: 0.72;
   }
 }
 
+/* Restraint: soft white corner illumination fading into calm Deep Aubergine atmosphere */
 .bg-corner-tl {
   background: radial-gradient(
     ellipse at 0% 0%,
-    rgba(255, 255, 255, 0.52) 0%,
-    rgba(221, 227, 232, 0.28) 14%,
-    rgba(136, 40, 118, 0.42) 38%,
-    rgba(58, 15, 52, 0.14) 64%,
-    transparent 82%
+    rgba(255, 255, 255, 0.24) 0%,
+    rgba(221, 227, 232, 0.12) 16%,
+    rgba(58, 15, 52, 0.24) 42%,
+    transparent 76%
   );
-  animation: floodlightSweepA 14s ease-in-out infinite alternate;
+  animation: floodlightSweepA 16s ease-in-out infinite alternate;
   will-change: transform, opacity;
 }
 
 .bg-corner-tr {
   background: radial-gradient(
     ellipse at 100% 0%,
-    rgba(255, 255, 255, 0.48) 0%,
-    rgba(221, 227, 232, 0.24) 14%,
-    rgba(148, 44, 126, 0.38) 38%,
-    rgba(234, 170, 0, 0.10) 58%,
-    transparent 80%
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(221, 227, 232, 0.10) 16%,
+    rgba(58, 15, 52, 0.22) 42%,
+    transparent 74%
   );
-  animation: floodlightSweepB 16s ease-in-out infinite alternate;
+  animation: floodlightSweepB 18s ease-in-out infinite alternate;
   will-change: transform, opacity;
 }
 
 .bg-corner-br {
   background: radial-gradient(
     ellipse at 100% 100%,
-    rgba(255, 255, 255, 0.28) 0%,
-    rgba(154, 42, 130, 0.36) 28%,
-    rgba(58, 15, 52, 0.18) 54%,
-    transparent 78%
+    rgba(221, 227, 232, 0.14) 0%,
+    rgba(58, 15, 52, 0.20) 36%,
+    transparent 72%
   );
-  animation: floodlightSweepA 18s ease-in-out infinite alternate;
+  animation: floodlightSweepA 20s ease-in-out infinite alternate;
   will-change: transform, opacity;
 }
 

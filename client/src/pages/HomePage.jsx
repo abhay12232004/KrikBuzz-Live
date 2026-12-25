@@ -81,9 +81,9 @@ function BatterBackdropSvg() {
     >
       <defs>
         <radialGradient id="cardGlow" cx="75%" cy="60%" r="65%">
-          <stop offset="0%" stopColor="#DDE3E8" stopOpacity="0.45" />
-          <stop offset="50%" stopColor="#8B337A" stopOpacity="0.25" />
-          <stop offset="100%" stopColor="#160514" stopOpacity="0" />
+          <stop offset="0%" stopColor="#DDE3E8" stopOpacity="0.30" />
+          <stop offset="55%" stopColor="#3A0F34" stopOpacity="0.22" />
+          <stop offset="100%" stopColor="#140512" stopOpacity="0" />
         </radialGradient>
       </defs>
       <rect width="180" height="150" fill="url(#cardGlow)" />

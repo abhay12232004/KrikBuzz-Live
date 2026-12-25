@@ -8,48 +8,44 @@ function StadiumBackdrop() {
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
     >
-      {/* Animated white/ice-silver corner floodlights blending into Deep Aubergine */}
-      <div className="bg-corner-tl absolute -top-24 -left-24 w-[62vw] h-[54vw] max-w-[820px] max-h-[680px]" />
-      <div className="bg-corner-tr absolute -top-24 -right-24 w-[62vw] h-[54vw] max-w-[820px] max-h-[680px]" />
-      <div className="bg-corner-br absolute -bottom-24 -right-24 w-[65vw] h-[54vw] max-w-[860px] max-h-[680px]" />
+      {/* Subtle corner illumination fading smoothly into calm Deep Aubergine atmosphere */}
+      <div className="bg-corner-tl absolute -top-24 -left-24 w-[58vw] h-[48vw] max-w-[740px] max-h-[600px]" />
+      <div className="bg-corner-tr absolute -top-24 -right-24 w-[58vw] h-[48vw] max-w-[740px] max-h-[600px]" />
+      <div className="bg-corner-br absolute -bottom-24 -right-24 w-[58vw] h-[48vw] max-w-[740px] max-h-[600px]" />
 
-      {/* Vector stadium light beams, subtle tier arcs, and flowing light ribbons */}
+      {/* Restrained vector stadium floodlight rays and bottom-right accent lines */}
       <svg
         viewBox="0 0 1440 900"
         preserveAspectRatio="xMidYMid slice"
-        className="w-full h-full opacity-55"
+        className="w-full h-full opacity-35"
       >
         <defs>
-          <linearGradient id="beamL" x1="0%" y1="0%" x2="80%" y2="90%">
-            <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.45" />
-            <stop offset="35%" stopColor="#DDE3E8" stopOpacity="0.16" />
+          <linearGradient id="beamL" x1="0%" y1="0%" x2="75%" y2="85%">
+            <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.34" />
+            <stop offset="35%" stopColor="#DDE3E8" stopOpacity="0.10" />
             <stop offset="100%" stopColor="#3A0F34" stopOpacity="0" />
           </linearGradient>
-          <linearGradient id="beamR" x1="100%" y1="0%" x2="20%" y2="90%">
-            <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.42" />
-            <stop offset="35%" stopColor="#DDE3E8" stopOpacity="0.14" />
+          <linearGradient id="beamR" x1="100%" y1="0%" x2="25%" y2="85%">
+            <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.32" />
+            <stop offset="35%" stopColor="#DDE3E8" stopOpacity="0.09" />
             <stop offset="100%" stopColor="#3A0F34" stopOpacity="0" />
           </linearGradient>
           <linearGradient id="ribbon" x1="0%" y1="100%" x2="100%" y2="0%">
             <stop offset="0%" stopColor="#3A0F34" stopOpacity="0" />
-            <stop offset="55%" stopColor="#8B337A" stopOpacity="0.32" />
-            <stop offset="100%" stopColor="#EAAA00" stopOpacity="0.22" />
+            <stop offset="60%" stopColor="#3A0F34" stopOpacity="0.28" />
+            <stop offset="100%" stopColor="#EAAA00" stopOpacity="0.14" />
           </linearGradient>
         </defs>
 
-        {/* Left & right stadium floodlight cones */}
-        <polygon points="0,0 160,0 640,560 0,380" fill="url(#beamL)" />
-        <polygon points="1440,0 1280,0 800,560 1440,380" fill="url(#beamR)" />
+        <polygon points="0,0 140,0 600,520 0,340" fill="url(#beamL)" />
+        <polygon points="1440,0 1300,0 840,520 1440,340" fill="url(#beamR)" />
 
-        {/* Subtle stadium bowl arcs */}
-        <path d="M -80 340 Q 720 190 1520 340" fill="none" stroke="#DDE3E8" strokeWidth="1" opacity="0.10" />
-        <path d="M -80 385 Q 720 235 1520 385" fill="none" stroke="#DDE3E8" strokeWidth="1" opacity="0.07" />
-        <path d="M -80 430 Q 720 280 1520 430" fill="none" stroke="#EAAA00" strokeWidth="1" opacity="0.08" />
+        <path d="M -80 340 Q 720 190 1520 340" fill="none" stroke="#DDE3E8" strokeWidth="1" opacity="0.09" />
+        <path d="M -80 390 Q 720 240 1520 390" fill="none" stroke="#EAAA00" strokeWidth="1" opacity="0.06" />
 
-        {/* Bottom-right flowing ribbons */}
-        <path d="M 780 900 Q 1080 790 1440 610 L 1440 900 Z" fill="url(#ribbon)" />
-        <path d="M 920 900 Q 1180 820 1440 680" fill="none" stroke="#DDE3E8" strokeWidth="1.2" opacity="0.16" />
-        <path d="M 1040 900 Q 1260 845 1440 740" fill="none" stroke="#EAAA00" strokeWidth="1.2" opacity="0.22" />
+        <path d="M 840 900 Q 1120 800 1440 640 L 1440 900 Z" fill="url(#ribbon)" />
+        <path d="M 980 900 Q 1210 830 1440 700" fill="none" stroke="#DDE3E8" strokeWidth="1" opacity="0.14" />
+        <path d="M 1080 900 Q 1280 855 1440 755" fill="none" stroke="#EAAA00" strokeWidth="1" opacity="0.18" />
       </svg>
     </div>
   );
