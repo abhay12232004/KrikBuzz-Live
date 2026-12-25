@@ -23,8 +23,8 @@ export function BadgeHex({ code, unlocked = false }) {
       <svg viewBox="0 0 72 72" className="w-[72px] h-[72px] absolute inset-0">
         <polygon
           points="36,3 66,20 66,52 36,69 6,52 6,20"
-          fill={unlocked ? '#FFC93C' : '#1A2752'}
-          stroke={unlocked ? '#FFC93C' : '#2A3A6B'}
+          fill={unlocked ? '#FFB020' : '#2C1A3D'}
+          stroke={unlocked ? '#FFB020' : '#442D58'}
           strokeWidth="2"
         />
       </svg>

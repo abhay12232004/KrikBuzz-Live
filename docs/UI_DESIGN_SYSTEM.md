@@ -1,42 +1,44 @@
-# UI Design System: Crimson, Navy and Yellow
+# UI Design System: Ice Silver, Deep Aubergine and Marigold
 
 ## 1. Source and direction
-Layout ideas come from `Krikbuzz_Live_UI_Reference_Pack.pdf`: a dark broadcast look, a wide score header, a recent-balls strip, a feed column with a side column, badge tiles, and a compact mobile view. The references are not copied. Changes made on the owner's instruction: the electric-blue and purple scheme becomes **crimson, navy and yellow**, and layouts are our own arrangement. The purpose of each colour: navy is the ground, crimson is action and live, yellow is reward and big moments, blue is information.
+Layout ideas come from `Krikbuzz_Live_UI_Reference_Pack.pdf`: a dark broadcast look, a wide score header, a recent-balls strip, a feed column with a side column, badge tiles, and a compact mobile view. The references are not copied. Updated on the owner's explicit instruction (25 Dec 2026): the colour scheme is **Ice Silver, Deep Aubergine and Marigold**. Deep Aubergine is the dark ground and surface, Ice Silver is the text, borders and cool info accent, Marigold is action, live highlights, rewards and big moments, and semantic ruby (`--color-crimson`) is reserved strictly for wicket chips (`W`).
 
 ## 2. Hard rules
-No purple or purple gradients. No pill-shaped buttons or tags. No emoji anywhere in UI or data. No fake reviews, metrics, online counts or fan counters. No vague hero text. No em dashes in UI copy. No scroll-triggered or cursor animations. No stock or AI-generated photos (the header uses flat colour and lines). No "Made with AI" tag.
+No purple gradients. No pill-shaped buttons or tags. No emoji anywhere in UI or data. No fake reviews, metrics, online counts or fan counters. No vague hero text. No em dashes in UI copy. No scroll-triggered or cursor animations. No stock or AI-generated photos (the header uses flat colour and lines). No "Made with AI" tag.
 
 ## 3. Colour tokens
 | Token | Hex | Use | Contrast |
 |---|---|---|---|
-| `--color-bg` | `#0A1128` | Page | |
-| `--color-surface` | `#121C3D` | Cards | |
-| `--color-surface-2` | `#1A2752` | Inputs, rows, chips | |
-| `--color-border` | `#2A3A6B` | Decorative dividers | decorative only |
-| `--color-border-strong` | `#5A6DA8` | Input and control borders | 3.33 on surface |
-| `--color-text` | `#F5F7FF` | Main text | 15.59 on surface |
-| `--color-text-2` | `#AEB9D6` | Secondary | 8.51 on surface |
-| `--color-text-3` | `#8E9BC0` | Timestamps | 6.04 on surface |
-| `--color-crimson` | `#C8174A` | Primary button fill, live tag, wicket | white text 5.71 |
-| `--color-crimson-hover` | `#A8123D` | Hover and pressed | white text 7.45 |
-| `--color-crimson-text` | `#FF7096` | Crimson used as text | 6.36 on surface |
-| `--color-blue` | `#2557D6` | Four chip, info fill | white text 6.15 |
-| `--color-blue-text` | `#8AAEFF` | Links, AI commentary label | 7.61 on surface |
-| `--color-yellow` | `#FFC93C` | Six chip, points, badges, focus ring, active tab line | navy text 12.17 |
-| `--color-success` | `#3DD68C` | Connected dot, correct prediction | 9.96 with navy text |
-| `--color-error-text` | `#FF9B8A` | Error text, always with an icon | 8.19 on surface |
+| `--color-bg` | `#13091A` | Deep Aubergine page | |
+| `--color-surface` | `#1E1029` | Deep Aubergine cards | |
+| `--color-surface-2` | `#2C1A3D` | Inputs, rows, chips | |
+| `--color-border` | `#442D58` | Decorative dividers | decorative only |
+| `--color-border-strong` | `#7E6894` | Input and control borders | 3.70 on surface |
+| `--color-text` | `#EDF2F7` | Ice Silver main text | 16.05 on surface |
+| `--color-text-2` | `#C6D2E0` | Ice Silver secondary | 11.79 on surface |
+| `--color-text-3` | `#9AA8BA` | Ice Silver timestamps | 7.48 on surface |
+| `--color-yellow` | `#FFB020` | Marigold primary CTA, LIVE tag, six chip, points, badges, focus ring, active tab line | `#13091A` text 10.62 |
+| `--color-marigold-hover` | `#E5980B` | Marigold hover and pressed | `#13091A` text 8.16 |
+| `--color-crimson` | `#C81E4B` | Wicket chip, active row bar | `#EDF2F7` text 4.98 |
+| `--color-crimson-hover` | `#A5153C` | Semantic hover | `#EDF2F7` text 6.70 |
+| `--color-crimson-text` | `#FF85A6` | Semantic highlight text | 7.89 on surface |
+| `--color-blue` | `#486581` | Ice-Steel four chip, info fill | `#EDF2F7` text 5.40 |
+| `--color-blue-text` | `#C4D7ED` | Ice Silver links, AI commentary label | 12.30 on surface |
+| `--color-success` | `#3DD68C` | Connected dot, correct prediction | `#13091A` text 10.35 |
+| `--color-error-text` | `#FF9B8A` | Error text, always with an icon | 8.88 on surface |
 
-Ratios were calculated with the WCAG 2.1 formula. White text never sits on yellow or success.
+Ratios were calculated with the WCAG 2.1 formula. White text never sits on marigold or success.
 
 ```css
 @import "tailwindcss";
 @theme {
-  --color-bg:#0A1128; --color-surface:#121C3D; --color-surface-2:#1A2752;
-  --color-border:#2A3A6B; --color-border-strong:#5A6DA8;
-  --color-text:#F5F7FF; --color-text-2:#AEB9D6; --color-text-3:#8E9BC0;
-  --color-crimson:#C8174A; --color-crimson-hover:#A8123D; --color-crimson-text:#FF7096;
-  --color-blue:#2557D6; --color-blue-text:#8AAEFF;
-  --color-yellow:#FFC93C; --color-success:#3DD68C; --color-error-text:#FF9B8A;
+  --color-bg:#13091A; --color-surface:#1E1029; --color-surface-2:#2C1A3D;
+  --color-border:#442D58; --color-border-strong:#7E6894;
+  --color-text:#EDF2F7; --color-text-2:#C6D2E0; --color-text-3:#9AA8BA;
+  --color-crimson:#C81E4B; --color-crimson-hover:#A5153C; --color-crimson-text:#FF85A6;
+  --color-blue:#486581; --color-blue-text:#C4D7ED;
+  --color-yellow:#FFB020; --color-marigold-hover:#E5980B;
+  --color-success:#3DD68C; --color-error-text:#FF9B8A;
   --font-display:"Barlow Condensed", system-ui, sans-serif;
   --font-body:"Barlow", system-ui, sans-serif;
   --radius-sm:4px; --radius-md:8px; --radius-lg:12px;
@@ -63,21 +65,21 @@ Inputs are at least 16px so iOS does not zoom. Sentence case everywhere except t
 - Spacing scale (px): 4, 8, 12, 16, 20, 24, 32, 48, 64.
 - Page gutter 16 mobile, 24 tablet, 32 desktop. Max content width 1280. Grid gap 16 mobile, 20 desktop. Card padding 16 mobile, 20 desktop.
 - Radius: 4 (tags), 8 (buttons, inputs), 12 (cards, modals). Circles only for ball chips, avatars and status dots.
-- Borders: 1px `--color-border` on cards; 1px `--color-border-strong` on inputs; 3px left crimson bar on the newest feed row.
+- Borders: 1px `--color-border` on cards; 1px `--color-border-strong` on inputs; 3px left marigold bar on the newest feed row / featured cards.
 - Shadows: cards none (the border separates them); dropdown and toast `0 8px 24px rgba(0,0,0,.40)`; modal `0 16px 48px rgba(0,0,0,.55)`.
 
 ## 6. Components
 | Component | Specification |
 |---|---|
-| Button primary | 44px high, padding 0 16, crimson fill, white text, radius 8. Disabled: opacity .5 and `not-allowed` |
-| Button secondary | Same size, transparent, 1px border-strong, text colour |
-| Button text | No border, blue-text, underline on hover |
+| Button primary | 44px high, padding 0 16, marigold fill (`--color-yellow`), deep aubergine text (`--color-bg`), radius 8. Disabled: opacity .5 and `not-allowed` |
+| Button secondary | Same size, transparent, 1px border-strong, ice silver text |
+| Button text | No border, ice silver link (`--color-blue-text`), underline on hover |
 | Input | 44px, surface-2, border-strong, radius 8, label above, error below |
 | Card | surface, border, radius 12, header = H2 plus optional action on the right |
-| Tag | 4px radius, 2px 8px, caption 600. LIVE = crimson fill, "Simulated match" = yellow outline |
-| Tabs | 44px, text-2; selected text with 3px yellow underline |
-| Segmented choice (buckets) | 3 equal radio buttons, 52px, border-strong; selected: yellow fill, navy text, check icon |
-| Toast | surface-2, radius 8, left 3px bar (yellow badge, success result, error-text failure) |
+| Tag | 4px radius, 2px 8px, caption 600. LIVE = marigold fill (`--color-bg` text), "Simulated match" = ice silver outline (`--color-border-strong`) |
+| Tabs | 44px, text-2; selected text with 3px marigold underline |
+| Segmented choice (buckets) | 3 equal radio buttons, 52px, border-strong; selected: marigold fill, deep aubergine text, check icon |
+| Toast | surface-2, radius 8, left 3px bar (marigold badge, success result, error-text failure) |
 | Skeleton | surface-2 block, opacity pulse |
 | Focus | `outline: 2px solid var(--color-yellow); outline-offset: 2px` on every control |
 
@@ -87,14 +89,14 @@ Ball chips are 36px circles, 16px condensed 700. Meaning is carried by the label
 |---|---|---|
 | Dot | 0 | surface-2, text-3 |
 | 1, 2, 3 | 1, 2, 3 | surface-2, text |
-| Four | 4 | blue fill, white |
-| Six | 6 | yellow fill, navy |
-| Wicket | W | crimson fill, white |
-| Wide | Wd (Wd+n) | yellow outline, yellow text |
-| No-ball | Nb (Nb+n) | yellow outline, yellow text |
+| Four | 4 | ice-steel fill (`--color-blue`), ice silver text |
+| Six | 6 | marigold fill (`--color-yellow`), deep aubergine text |
+| Wicket | W | semantic ruby fill (`--color-crimson`), ice silver text |
+| Wide | Wd (Wd+n) | marigold outline, marigold text |
+| No-ball | Nb (Nb+n) | marigold outline, marigold text |
 | Bye, leg bye | B1, Lb1 | border-strong outline |
 
-Achievement badge: 72px hexagon drawn with inline SVG. Unlocked: yellow fill, navy Lucide icon (Crown KING, Gem MASTER, Trophy CHAMPION, Star LEGEND, Eye ORACLE). Locked: surface-2 with Lock icon. Name and threshold always written below.
+Achievement badge: 72px hexagon drawn with inline SVG. Unlocked: marigold fill, deep aubergine Lucide icon (Crown KING, Gem MASTER, Trophy CHAMPION, Star LEGEND, Eye ORACLE). Locked: surface-2 with Lock icon. Name and threshold always written below.
 
 Icons: Lucide, 20px (16 in captions), stroke 2, `aria-hidden` unless it is the only label.
 
@@ -111,7 +113,7 @@ No horizontal page scroll at 320px. Touch targets at least 44px. Bottom nav resp
 | Event | Animation |
 |---|---|
 | New ball row | 180ms fade and 8px slide down |
-| Score change | 250ms yellow background flash fading out |
+| Score change | 250ms marigold background flash fading out |
 | Four, six, wicket chip | one 250ms scale 1 to 1.15 to 1 |
 | Tab change | 150ms fade |
 | Toast | 200ms in, 150ms out, stays 5 s |
@@ -120,7 +122,7 @@ No horizontal page scroll at 320px. Touch targets at least 44px. Bottom nav resp
 Ease-out only. Replayed balls after reconnect are inserted without animation. `prefers-reduced-motion: reduce` disables all of the above.
 
 ## 9. Favicon and logo
-`client/public/favicon.svg`: 32x32, crimson square with radius 6, one white circle (ball) with a yellow curved seam. Logo: the same mark plus "Krikbuzz Live" in Barlow Condensed 700, "Live" in yellow.
+`client/public/favicon.svg`: 32x32, marigold square (`#FFB020`) with radius 6, one deep aubergine circle (`#13091A`) with an ice silver (`#EDF2F7`) curved seam. Logo: the same mark plus "Krikbuzz Live" in Barlow Condensed 700, "Live" in marigold.
 
 ## 10. Reference issues fixed
 | In the mockups | Problem | Our rule |

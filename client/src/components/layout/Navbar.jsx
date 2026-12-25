@@ -62,7 +62,7 @@ export function Navbar() {
           ) : (
             <Link
               to="/login"
-              className="min-h-[44px] inline-flex items-center px-4 rounded-[8px] bg-crimson hover:bg-crimson-hover text-text text-[15px] font-semibold"
+              className="min-h-[44px] inline-flex items-center px-4 rounded-[8px] bg-yellow hover:bg-marigold-hover text-bg text-[15px] font-semibold"
             >
               Log in
             </Link>

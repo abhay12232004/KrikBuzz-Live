@@ -1,7 +1,7 @@
 export function Tag({ children, variant = 'simulated', className = '' }) {
   const styles = {
-    live: 'bg-crimson text-text border border-transparent',
-    simulated: 'bg-transparent text-yellow border border-yellow',
+    live: 'bg-yellow text-bg border border-transparent',
+    simulated: 'bg-transparent text-text-2 border border-border-strong',
     ai: 'bg-surface-2 text-blue-text border border-border',
     auto: 'bg-surface-2 text-text-2 border border-border',
     paused: 'bg-surface-2 text-text-2 border border-border-strong'

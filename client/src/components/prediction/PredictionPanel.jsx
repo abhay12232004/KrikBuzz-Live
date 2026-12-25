@@ -133,7 +133,7 @@ export function PredictionPanel({
           ) : (
             <Link
               to="/login"
-              className="min-h-[44px] px-4 rounded-[8px] bg-crimson hover:bg-crimson-hover text-text text-[15px] font-semibold flex items-center justify-center"
+              className="min-h-[44px] px-4 rounded-[8px] bg-yellow hover:bg-marigold-hover text-bg text-[15px] font-semibold flex items-center justify-center"
             >
               Log in to predict
             </Link>

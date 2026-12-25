@@ -34,7 +34,7 @@ export function LiveFeed({ ballsDesc = [], hasOlder, loadingOlder, onLoadOlder }
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.18, ease: 'easeOut' }}
                   className={`py-3 flex items-start gap-3 ${
-                    isNewest ? 'border-l-[3px] border-l-crimson pl-3 -ml-1' : ''
+                    isNewest ? 'border-l-[3px] border-l-yellow pl-3 -ml-1' : ''
                   }`}
                 >
                   <div className="flex flex-col items-center gap-1 shrink-0 w-10">

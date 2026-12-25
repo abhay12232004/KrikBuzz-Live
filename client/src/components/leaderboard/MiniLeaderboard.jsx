@@ -25,7 +25,7 @@ export function MiniLeaderboard({ rows = [], me = null }) {
               <li
                 key={row.userId}
                 className={`py-2.5 flex items-center justify-between gap-2 ${
-                  isMe ? 'border-l-[3px] border-l-crimson pl-2' : ''
+                  isMe ? 'border-l-[3px] border-l-yellow pl-2' : ''
                 }`}
               >
                 <div className="flex items-center gap-2.5 min-w-0">
@@ -45,7 +45,7 @@ export function MiniLeaderboard({ rows = [], me = null }) {
             );
           })}
           {meOutside && (
-            <li className="py-2.5 flex items-center justify-between gap-2 border-l-[3px] border-l-crimson pl-2 bg-surface-2/40">
+            <li className="py-2.5 flex items-center justify-between gap-2 border-l-[3px] border-l-yellow pl-2 bg-surface-2/40">
               <div className="flex items-center gap-2.5 min-w-0">
                 <span className="w-6 h-6 rounded-[4px] bg-surface-2 text-text-2 flex items-center justify-center text-xs font-bold tabular-nums shrink-0">
                   {me.rank}

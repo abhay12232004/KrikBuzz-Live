@@ -24,7 +24,7 @@ export function ScoreHeader({
   return (
     <section
       aria-label="Live scoreboard"
-      className="bg-surface border border-border border-t-[3px] border-t-crimson rounded-[12px] p-4 lg:p-6 pitch-header flex flex-col gap-4"
+      className="bg-surface border border-border border-t-[3px] border-t-yellow rounded-[12px] p-4 lg:p-6 pitch-header flex flex-col gap-4"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-2">

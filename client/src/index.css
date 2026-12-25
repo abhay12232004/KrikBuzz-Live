@@ -1,20 +1,21 @@
 @import "tailwindcss";
 
 @theme {
-  --color-bg: #0A1128;
-  --color-surface: #121C3D;
-  --color-surface-2: #1A2752;
-  --color-border: #2A3A6B;
-  --color-border-strong: #5A6DA8;
-  --color-text: #F5F7FF;
-  --color-text-2: #AEB9D6;
-  --color-text-3: #8E9BC0;
-  --color-crimson: #C8174A;
-  --color-crimson-hover: #A8123D;
-  --color-crimson-text: #FF7096;
-  --color-blue: #2557D6;
-  --color-blue-text: #8AAEFF;
-  --color-yellow: #FFC93C;
+  --color-bg: #13091A;
+  --color-surface: #1E1029;
+  --color-surface-2: #2C1A3D;
+  --color-border: #442D58;
+  --color-border-strong: #7E6894;
+  --color-text: #EDF2F7;
+  --color-text-2: #C6D2E0;
+  --color-text-3: #9AA8BA;
+  --color-crimson: #C81E4B;
+  --color-crimson-hover: #A5153C;
+  --color-crimson-text: #FF85A6;
+  --color-blue: #486581;
+  --color-blue-text: #C4D7ED;
+  --color-yellow: #FFB020;
+  --color-marigold-hover: #E5980B;
   --color-success: #3DD68C;
   --color-error-text: #FF9B8A;
   --font-display: "Barlow Condensed", system-ui, sans-serif;
@@ -50,8 +51,8 @@ body {
     90deg,
     transparent 0%,
     transparent 49.6%,
-    rgba(255, 255, 255, 0.04) 49.6%,
-    rgba(255, 255, 255, 0.04) 50.4%,
+    rgba(237, 242, 247, 0.04) 49.6%,
+    rgba(237, 242, 247, 0.04) 50.4%,
     transparent 50.4%
   );
 }

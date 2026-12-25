@@ -64,7 +64,7 @@ export function LeaderboardPage() {
                   return (
                     <tr
                       key={row.userId}
-                      className={isMe ? 'border-l-[3px] border-l-crimson bg-surface-2/40' : ''}
+                      className={isMe ? 'border-l-[3px] border-l-yellow bg-surface-2/40' : ''}
                     >
                       <td className="py-2.5 px-2">
                         <span
