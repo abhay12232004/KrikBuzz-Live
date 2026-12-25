@@ -100,7 +100,7 @@ export function HomePage() {
 
   return (
     <div className="flex flex-col gap-8 lg:gap-10">
-      <section className="bg-surface surface-elevated editorial-grid border border-border border-t-[3px] border-t-yellow rounded-[12px] p-6 lg:p-10">
+      <section className="bg-surface/85 backdrop-blur-md surface-elevated editorial-grid border border-border border-t-[3px] border-t-yellow rounded-[12px] p-6 lg:p-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-7 flex flex-col gap-5">
             <div className="flex flex-wrap items-center gap-2">
@@ -180,7 +180,7 @@ export function HomePage() {
               <Link
                 key={m.id}
                 to={`/match/${m.id}`}
-                className="group bg-surface surface-elevated border border-border border-l-[3px] border-l-yellow hover:border-border-strong hover:bg-surface-2/40 rounded-[12px] p-5 lg:p-6 flex flex-col gap-3.5 transition-all duration-200"
+                className="group bg-surface/85 backdrop-blur-md surface-elevated border border-border border-l-[3px] border-l-yellow hover:border-border-strong hover:bg-surface-2/60 rounded-[12px] p-5 lg:p-6 flex flex-col gap-3.5 transition-all duration-200"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-2">

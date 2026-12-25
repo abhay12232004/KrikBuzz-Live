@@ -7,7 +7,7 @@ export function RecentBalls({ ballsDesc = [] }) {
   return (
     <section
       aria-label="Recent deliveries"
-      className="bg-surface surface-elevated border border-border rounded-[12px] px-4 py-3.5 flex items-center gap-3.5 overflow-x-auto"
+      className="bg-surface/85 backdrop-blur-md surface-elevated border border-border rounded-[12px] px-4 py-3.5 flex items-center gap-3.5 overflow-x-auto"
     >
       <span className="text-[11px] font-semibold text-text-3 uppercase tracking-[0.08em] shrink-0">
         Last 12

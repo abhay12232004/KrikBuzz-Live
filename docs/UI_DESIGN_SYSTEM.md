@@ -45,8 +45,8 @@ Ratios were calculated with the WCAG 2.1 formula. White text never sits on marig
 }
 ```
 
-## 4. Typography & Depth
-Barlow Condensed (600, 700) with `-0.02em` tracking for scores and headings. Barlow (400, 500, 600) for UI copy, with `font-variant-numeric: tabular-nums` on all numeric figures. Cards use `1px` borders plus a subtle `inset 0 1px 0 rgba(221, 227, 232, 0.07)` top specular edge for tactile depth without heavy drop shadows.
+## 4. Typography, Depth & Ambient Backdrop
+Barlow Condensed (600, 700) with `-0.02em` tracking for scores and headings. Barlow (400, 500, 600) for UI copy, with `font-variant-numeric: tabular-nums` on all numeric figures. Per the owner's instruction (25 Dec 2026), the fixed background layer renders soft animated Ice Silver/White corner blooms (`bg-corner-tl`, `bg-corner-br`, `bg-corner-tr`) drifting slowly (`18s-22s`) into Deep Aubergine, paired with translucent frosted cards (`bg-surface/85 backdrop-blur-md`) and a subtle `inset 0 1px 0 rgba(221, 227, 232, 0.10)` top specular edge. Disabled automatically under `prefers-reduced-motion: reduce`.
 
 ## 5. Components & Favicon
 - `client/public/favicon.svg`: 32x32, Marigold (`#EAAA00`) square with radius 6, Deep Aubergine (`#3A0F34`) cricket ball with Ice Silver (`#DDE3E8`) curved seam.
