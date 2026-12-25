@@ -109,14 +109,15 @@ body {
   }
 }
 
-/* Restraint: soft white corner illumination fading into calm Deep Aubergine atmosphere */
+/* Soft white/ice-silver corner illumination fading into calm Deep Aubergine atmosphere */
 .bg-corner-tl {
   background: radial-gradient(
     ellipse at 0% 0%,
-    rgba(255, 255, 255, 0.24) 0%,
-    rgba(221, 227, 232, 0.12) 16%,
-    rgba(58, 15, 52, 0.24) 42%,
-    transparent 76%
+    rgba(255, 255, 255, 0.56) 0%,
+    rgba(235, 240, 245, 0.30) 18%,
+    rgba(221, 227, 232, 0.14) 34%,
+    rgba(58, 15, 52, 0.22) 56%,
+    transparent 80%
   );
   animation: floodlightSweepA 16s ease-in-out infinite alternate;
   will-change: transform, opacity;
@@ -125,10 +126,11 @@ body {
 .bg-corner-tr {
   background: radial-gradient(
     ellipse at 100% 0%,
-    rgba(255, 255, 255, 0.22) 0%,
-    rgba(221, 227, 232, 0.10) 16%,
-    rgba(58, 15, 52, 0.22) 42%,
-    transparent 74%
+    rgba(255, 255, 255, 0.52) 0%,
+    rgba(235, 240, 245, 0.26) 18%,
+    rgba(221, 227, 232, 0.12) 34%,
+    rgba(58, 15, 52, 0.20) 56%,
+    transparent 78%
   );
   animation: floodlightSweepB 18s ease-in-out infinite alternate;
   will-change: transform, opacity;
@@ -137,11 +139,24 @@ body {
 .bg-corner-br {
   background: radial-gradient(
     ellipse at 100% 100%,
-    rgba(221, 227, 232, 0.14) 0%,
-    rgba(58, 15, 52, 0.20) 36%,
-    transparent 72%
+    rgba(255, 255, 255, 0.34) 0%,
+    rgba(221, 227, 232, 0.18) 22%,
+    rgba(58, 15, 52, 0.20) 48%,
+    transparent 76%
   );
   animation: floodlightSweepA 20s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
+.bg-corner-bl {
+  background: radial-gradient(
+    ellipse at 0% 100%,
+    rgba(255, 255, 255, 0.26) 0%,
+    rgba(221, 227, 232, 0.12) 22%,
+    rgba(58, 15, 52, 0.16) 46%,
+    transparent 74%
+  );
+  animation: floodlightSweepB 22s ease-in-out infinite alternate;
   will-change: transform, opacity;
 }
 

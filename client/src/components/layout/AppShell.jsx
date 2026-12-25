@@ -8,26 +8,27 @@ function StadiumBackdrop() {
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
     >
-      {/* Subtle corner illumination fading smoothly into calm Deep Aubergine atmosphere */}
-      <div className="bg-corner-tl absolute -top-24 -left-24 w-[58vw] h-[48vw] max-w-[740px] max-h-[600px]" />
-      <div className="bg-corner-tr absolute -top-24 -right-24 w-[58vw] h-[48vw] max-w-[740px] max-h-[600px]" />
-      <div className="bg-corner-br absolute -bottom-24 -right-24 w-[58vw] h-[48vw] max-w-[740px] max-h-[600px]" />
+      {/* Luminous white corner illumination fading smoothly into Deep Aubergine atmosphere */}
+      <div className="bg-corner-tl absolute -top-24 -left-24 w-[66vw] h-[54vw] max-w-[840px] max-h-[680px]" />
+      <div className="bg-corner-tr absolute -top-24 -right-24 w-[66vw] h-[54vw] max-w-[840px] max-h-[680px]" />
+      <div className="bg-corner-br absolute -bottom-24 -right-24 w-[64vw] h-[52vw] max-w-[820px] max-h-[660px]" />
+      <div className="bg-corner-bl absolute -bottom-24 -left-24 w-[54vw] h-[46vw] max-w-[680px] max-h-[560px]" />
 
-      {/* Restrained vector stadium floodlight rays and bottom-right accent lines */}
+      {/* Crisp white vector stadium floodlight rays */}
       <svg
         viewBox="0 0 1440 900"
         preserveAspectRatio="xMidYMid slice"
-        className="w-full h-full opacity-35"
+        className="w-full h-full opacity-55"
       >
         <defs>
           <linearGradient id="beamL" x1="0%" y1="0%" x2="75%" y2="85%">
-            <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.34" />
-            <stop offset="35%" stopColor="#DDE3E8" stopOpacity="0.10" />
+            <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.52" />
+            <stop offset="38%" stopColor="#DDE3E8" stopOpacity="0.18" />
             <stop offset="100%" stopColor="#3A0F34" stopOpacity="0" />
           </linearGradient>
           <linearGradient id="beamR" x1="100%" y1="0%" x2="25%" y2="85%">
-            <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.32" />
-            <stop offset="35%" stopColor="#DDE3E8" stopOpacity="0.09" />
+            <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.48" />
+            <stop offset="38%" stopColor="#DDE3E8" stopOpacity="0.16" />
             <stop offset="100%" stopColor="#3A0F34" stopOpacity="0" />
           </linearGradient>
           <linearGradient id="ribbon" x1="0%" y1="100%" x2="100%" y2="0%">
