@@ -9,66 +9,19 @@ import { ErrorState } from '../components/ui/ErrorState.jsx';
 import { listMatchesApi } from '../services/matchService.js';
 import { DEMO_MATCH_ID } from '../utils/constants.js';
 
-function PitchIllustration() {
+function HeroArtwork() {
   return (
-    <svg
-      viewBox="0 0 380 236"
-      className="w-full max-w-[380px] h-auto shrink-0"
-      role="img"
-      aria-label="Flat vector illustration of a cricket pitch, stumps, and ball"
-    >
-      {/* Subtle Deep Aubergine frame with Ice Silver hairlines */}
-      <rect x="4" y="4" width="372" height="228" rx="12" fill="#160514" fillOpacity="0.88" stroke="#54214C" strokeWidth="1.5" />
-      <line x1="95" y1="4" x2="95" y2="232" stroke="#DDE3E8" strokeWidth="0.6" opacity="0.12" />
-      <line x1="190" y1="4" x2="190" y2="232" stroke="#DDE3E8" strokeWidth="0.6" opacity="0.12" />
-      <line x1="285" y1="4" x2="285" y2="232" stroke="#DDE3E8" strokeWidth="0.6" opacity="0.12" />
-
-      {/* Outer & 30-yard field rings */}
-      <ellipse cx="190" cy="118" rx="162" ry="92" fill="none" stroke="#8B5A83" strokeWidth="1.2" strokeDasharray="5 5" opacity="0.7" />
-      <ellipse cx="190" cy="118" rx="112" ry="62" fill="none" stroke="#8B5A83" strokeWidth="1" opacity="0.45" />
-
-      {/* 22-yard pitch */}
-      <rect x="82" y="90" width="216" height="56" rx="4" fill="#3A0F34" fillOpacity="0.85" stroke="#DDE3E8" strokeWidth="1.4" />
-
-      {/* Left crease & Marigold stumps */}
-      <line x1="114" y1="90" x2="114" y2="146" stroke="#DDE3E8" strokeWidth="1.8" />
-      <line x1="98" y1="96" x2="98" y2="140" stroke="#DDE3E8" strokeWidth="1.3" opacity="0.85" />
-      <line x1="90" y1="108" x2="90" y2="128" stroke="#EAAA00" strokeWidth="2.5" strokeLinecap="round" />
-
-      {/* Right crease & Marigold stumps */}
-      <line x1="266" y1="90" x2="266" y2="146" stroke="#DDE3E8" strokeWidth="1.8" />
-      <line x1="282" y1="96" x2="282" y2="140" stroke="#DDE3E8" strokeWidth="1.3" opacity="0.85" />
-      <line x1="290" y1="108" x2="290" y2="128" stroke="#EAAA00" strokeWidth="2.5" strokeLinecap="round" />
-
-      {/* Delivery arc in Marigold */}
-      <path
-        d="M114 118 Q 182 76, 246 114"
-        fill="none"
-        stroke="#EAAA00"
-        strokeWidth="2.8"
-        strokeDasharray="6 5"
-        strokeLinecap="round"
+    <div className="relative w-full max-w-[440px] aspect-video rounded-[12px] overflow-hidden border border-yellow/40 shadow-[0_8px_28px_rgba(0,0,0,0.45)] bg-bg shrink-0">
+      <img
+        src="/hero-stadium.jpg"
+        alt="Night cricket stadium pitch and golden delivery under floodlights"
+        className="w-full h-full object-cover block"
       />
-      <circle cx="212" cy="102" r="4" fill="#DDE3E8" />
-
-      {/* Cricket ball */}
-      <circle cx="250" cy="116" r="17" fill="#EAAA00" stroke="#DDE3E8" strokeWidth="1.5" />
-      <path
-        d="M238 104 C247 111, 253 121, 262 128"
-        fill="none"
-        stroke="#3A0F34"
-        strokeWidth="2.2"
-        strokeLinecap="round"
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 shadow-[inset_0_0_24px_rgba(20,5,18,0.65)]"
       />
-      <path
-        d="M241 101 C250 108, 256 118, 265 125"
-        fill="none"
-        stroke="#3A0F34"
-        strokeWidth="1.2"
-        strokeDasharray="2 2"
-        strokeLinecap="round"
-      />
-    </svg>
+    </div>
   );
 }
 
@@ -159,7 +112,7 @@ export function HomePage() {
           </div>
 
           <div className="lg:col-span-5 flex justify-center lg:justify-end">
-            <PitchIllustration />
+            <HeroArtwork />
           </div>
         </div>
       </section>
