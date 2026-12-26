@@ -18,7 +18,27 @@ Browser (React + Vite on Vercel)
 - **Backend layers:** `route -> middleware -> controller -> service -> model`. Controllers handle request parsing and HTTP responses only; business rules live in services, and cricket rules live exclusively in `server/src/services/scoring.js`.
 - **Server authority:** Roles, scores, run rates, overs, prediction locks, points, rankings, and badges are computed on the server only. The client renders `scoreAfter` directly from the latest applied ball.
 
-## 2. Sequenced Ball Commit & Simulator
+## 2. Data Model (MongoDB Atlas / Mongoose)
+
+All 13 collections live in `server/src/models/`:
+
+| Collection | Key fields | Indexes / Constraints |
+|---|---|---|
+| `User` | `name`, `email`, `passwordHash` (`select: false`), `role` (`fan`/`admin`), `stats`, `achievements` (max 5) | `{ email: 1 }` unique |
+| `Match` | `_id` (string, e.g. `"demo"`), `teams`, `oversPerInnings`, `cycle`, `innings` (snapshot), `lastSeq`, `simulator.status` | `_id` primary |
+| `Ball` | `matchId`, `seq`, `cycle`, `innings`, `over`, `label`, `isLegal`, `runs`, `extraType`, `wicket`, `scoreAfter`, `commentary` | `{ matchId: 1, seq: 1 }` unique; `{ matchId: 1, cycle: 1, innings: 1, over: 1 }`; `{ 'commentary.status': 1, createdAt: 1 }`; TTL on `createdAt` (`BALL_RETENTION_DAYS`) |
+| `PredictionWindow` | `matchId`, `cycle`, `innings`, `over`, `status` (`open`/`locked`/`complete`/`evaluated`/`void`), `entries`, `runs`, `bucket` | `{ matchId: 1, cycle: 1, innings: 1, over: 1 }` unique; `{ status: 1 }` |
+| `Prediction` | `userId`, `matchId`, `cycle`, `innings`, `over`, `bucket`, `status`, `points`, `exact`, `scoredAt` | `{ userId: 1, matchId: 1, cycle: 1, innings: 1, over: 1 }` unique; `{ matchId: 1, cycle: 1, innings: 1, over: 1, status: 1 }`; `{ userId: 1, createdAt: -1 }` |
+| `LeaderboardEntry` | `matchId`, `userId`, `name`, `points`, `exactCorrect`, `lastPointsAt` | `{ matchId: 1, userId: 1 }` unique; `{ matchId: 1, points: -1, exactCorrect: -1, lastPointsAt: 1 }` |
+| `ChatMessage` | `matchId`, `userId`, `name`, `text` (max 280) | `{ matchId: 1, createdAt: -1 }` |
+| `InningsSummary` | `matchId`, `cycle`, `innings`, `highlights` (length 3), `source` (`ai`/`template`) | `{ matchId: 1, cycle: 1, innings: 1 }` unique |
+| `CommentaryCache` | `_id` (SHA-256 of ball facts), `text` | `_id` primary |
+| `RateLimit` | `_id` (`chat:<userId>`), `hits` (`[Date]`), `allowed`, `updatedAt` | TTL 60 s on `updatedAt` |
+| `WsTicket` | `_id` (SHA-256 of ticket), `userId`, `expiresAt` | TTL 0 on `expiresAt` |
+| `SimulatorLease` | `_id` (`"demo"`), `owner`, `expiresAt` | `_id` primary |
+| `AiUsage` | `_id` (`YYYY-MM-DD:task`), `calls` | `_id` primary |
+
+## 3. Sequenced Ball Commit & Simulator
 
 Files: `server/src/services/scoring.js`, `server/src/services/ballService.js`, `server/src/simulator/engine.js`, `server/src/simulator/lease.js`, `server/src/simulator/outcome.js`.
 
@@ -33,7 +53,7 @@ Files: `server/src/services/scoring.js`, `server/src/services/ballService.js`, `
 
 `seq` never resets across server restarts, deploys, or new match cycles.
 
-## 3. Real-time WebSocket Hub & Gap-Free Replay
+## 4. Real-time WebSocket Hub & Gap-Free Replay
 
 Files: `server/src/websocket/hub.js`, `server/src/websocket/replay.js`, `server/src/websocket/connection.js`, `server/src/websocket/tickets.js`, `client/src/hooks/useMatchSocket.js`.
 
@@ -54,7 +74,7 @@ Querying the database before subscribing would lose deliveries committed in betw
 
 On the client, `useMatchSocket.js` ignores `seq <= lastContiguous`, applies `seq === lastContiguous + 1`, reconnects from `lastContiguous` on any gap, applies exponential backoff with jitter (`0.5s` to `10s`), listens to `online`/`offline`/`visibilitychange`, and refetches chat/leaderboard/window/summaries after `replay_end`.
 
-## 4. Predictions, Scoring & Achievements
+## 5. Predictions, Scoring & Achievements
 
 Files: `server/src/services/predictionService.js`, `server/src/services/leaderboardService.js`, `server/src/services/achievementService.js`.
 
@@ -65,7 +85,7 @@ Files: `server/src/services/predictionService.js`, `server/src/services/leaderbo
 - **Lifetime badges:** `achievementService.js` unlocks badges (`KING`, `MASTER`, `CHAMPION`, `LEGEND`, `ORACLE`) using `{ _id: userId, "achievements.code": { $ne: code } }` so duplicate unlocks cannot occur. Near misses never increment `exactCorrect`.
 - **Crash recovery:** `server/src/jobs/recovery.js` runs at boot and every `30 s` to evaluate any `complete` windows left behind and sweep stale `pending` commentary older than `30 s`.
 
-## 5. Fan Chat Moderation & Rate Limiting
+## 6. Fan Chat Moderation & Rate Limiting
 
 Files: `server/src/controllers/chatController.js`, `server/src/middleware/chatRateLimit.js`, `server/src/services/ai/moderation.js`, `server/src/services/chatService.js`.
 
@@ -80,7 +100,7 @@ Strict execution order:
    - **Fail closed:** if both fail (or no key in production), return `503 MODERATION_UNAVAILABLE` and store nothing
 5. `ChatMessage.create` and publish `{ type: "chat", message }`
 
-## 6. AI Guardrails & Fallbacks
+## 7. AI Guardrails & Fallbacks
 
 Files: `server/src/services/ai/groqClient.js`, `commentary.js`, `templates.js`, `ask.js`, `summary.js`, `budget.js`.
 
@@ -90,7 +110,7 @@ All Groq calls go through `groqClient.js` with `AbortController` timeouts, `maxR
 - **Ask the Match:** Keyword intent matching (with prompt-injection patterns rejected as `unsupported`) plus optional Groq classification into a fixed intent list. `statsService.js` computes exact answers from MongoDB; optional rewording receives only verified facts JSON and is accepted only if every digit matches. Refusal: `"I can't answer that from this match's data."`.
 - **Innings summary (G2):** Computes top scorer, best bowler (or most economical if wicketless), and turning-point over (`runs + 10 * wickets`), validates 3 rewritten lines against facts (else uses templates), and upserts once on `{ matchId, cycle, innings }`.
 
-## 7. Multi-Instance Pub/Sub & Scaling to 100k Fans
+## 7.1 Multi-Instance Pub/Sub & Scaling to 100k Fans
 
 Files: `server/src/services/eventBus.js`, `server/src/websocket/hub.js`.
 
@@ -105,7 +125,20 @@ Files: `server/src/services/eventBus.js`, `server/src/websocket/hub.js`.
 4. **Evaluation loop:** One transaction per fan; batch updates in background workers.
 5. **Non-persistent Pub/Sub:** Move to Redis Streams for durable cross-instance delivery.
 
-## 8. Security Controls & Honest Limitations
+## 8. Key Trade-offs
+
+| Decision | Benefit | Trade-off |
+|---|---|---|
+| MongoDB transactions for `seq` & prediction locks | Strong consistency; prevents duplicate `seq` and late predictions across instances | Higher per-ball write latency (~200 to 600 ms on Atlas) than in-memory counters |
+| Subscribe-first WS replay (`room.add` before DB query) | Eliminates replay-to-live ball loss without distributed locks | Requires per-socket buffer (`max 2000`) and dedupe logic |
+| Single-use WS ticket in first message | Keeps long-lived JWTs out of URLs and proxy logs | Adds one extra `POST /api/ws-ticket` call per authenticated reconnect |
+| Redis Pub/Sub instead of Redis Streams | Simple, fast cross-instance fan-out; runs locally without Redis | Fire-and-forget; dropped messages rely on MongoDB heartbeat/gap replay |
+| Batched, cached AI commentary + template fallback | Cuts Groq calls and guarantees balls never wait for AI | Under quota limits, lines fall back to simpler `Auto` templates |
+| Fail-closed chat moderation (`503`) | Abusive content is never stored or broadcast during AI outages | Chat posting pauses when both Groq moderation models are unavailable |
+| Looping 5-over match with `cycle` | Evaluators can see full innings, summaries, and predictions in ~3 minutes | Adds `cycle` to prediction and window indexes; short window after early innings end |
+| JWT in `localStorage` | Simple cross-origin Vercel-to-Render auth with no cookie CORS complexity | Exposed if an XSS bug occurs (next step: `HttpOnly` cookies) |
+
+## 9. Security Controls & Honest Limitations
 
 - **Controls:** `helmet()`, `cors` restricted to `CLIENT_ORIGINS`, `app.set('trust proxy', 1)`, `express.json({ limit: '10kb' })`, IP rate limits on auth and `/ask`, WebSocket `Origin` validation, `bcrypt` cost 12, HS256 JWT, single-use WS tickets, no secrets in git, and `.env` ignored.
 - **Data retention:** `Ball` documents carry a TTL index (`BALL_RETENTION_DAYS=10`) to stay within Atlas free-tier storage.

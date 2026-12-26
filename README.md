@@ -126,6 +126,48 @@ Measured local results (against MongoDB Atlas and Redis Cloud):
 
 Full contract: [docs/API_DOCUMENTATION.md](./docs/API_DOCUMENTATION.md).
 
+## Feature Status
+
+| Requirement | Status | Summary |
+|---|---|---|
+| M1 Auth & roles | Done | Signup/login, `bcrypt` (cost 12), HS256 JWT, `fan`/`admin` enforced server-side (`auth.test.js` 6/6) |
+| M2 Live feed & data model | Done | Sequenced deliveries, pure `scoring.js`, legal-ball overs (`31 = 5.1`) & run rate (`scoring.test.js` 11/11, `feed_replay.test.js`) |
+| M3 Real-time WebSocket | Done | Ordered replay, race-safe buffer flush, 50-client 90 s test (`0` gaps, `0` dupes, `p95: 596 ms`) |
+| M4 Predictions & leaderboard | Done | One per over per cycle, lock-safe tx, idempotent `10/3/0`/`void` scoring, unique ranks (`prediction.test.js` 5/5) |
+| M5 Fan chat | Done | Persistent chat, atomic `5 / 10 s` rate limit (`429`), pre-store moderation (`422`), fail-closed `503` (`chat.test.js` 4/4) |
+| M6 AI features | Done | Async batched/cached commentary + `Auto` templates; grounded `/ask` with digit check & refusal (`ai.test.js` 3/3) |
+| M7 Product quality | Done | Mobile-first UI (320/390/768/1280 px), loading/empty/error/offline/reconnecting states, keyboard & ARIA basics |
+| G1 Redis Pub/Sub | Done | Cross-instance sync via `eventBus.js` + `SimulatorLease` leader takeover demonstrated locally (`ports 4010 & 4011`) |
+| G2 Innings summary | Done | Exactly 3 highlights upserted once per completed innings (`ai.test.js` + live simulator) |
+| A1 Achievements | Done | Five lifetime exact-prediction badges (`KING` through `ORACLE`), no duplicate unlocks |
+| S1 Site basics | Done (custom domain optional) | Custom favicon, per-route titles, `/privacy`, `/terms`, no "Made with AI" tag |
+
+## Test Logins
+
+No real passwords are committed to this repository.
+
+- **Visitor (no login):** Watch live score, ball-by-ball feed, commentary, leaderboard, read fan chat, and use Ask the Match.
+- **Fan account:** Create any test account directly on `/signup` (or `POST /api/auth/signup`). Every signup is assigned role `fan` on the server; any client-sent `role` field is ignored.
+- **Admin account:** Created by running `npm run seed` using the `ADMIN_EMAIL` and `ADMIN_PASSWORD` values configured in `server/.env` (or Render environment variables). Admins can access `/admin` and `POST /api/matches/:id/simulate`.
+
+## Environment Files
+
+- Backend template: [server/.env.example](./server/.env.example)
+- Frontend template: [client/.env.example](./client/.env.example)
+
+## AI Usage Log
+
+### 1. Runtime AI inside the application (Groq API)
+| Task | Env var | Default model | Guardrail / Fallback |
+|---|---|---|---|
+| Ball commentary | `GROQ_COMMENTARY_MODEL` | `openai/gpt-oss-20b` | Async batching (6 balls / 8 s), SHA-256 cache, digit/name/outcome check, `Auto` template fallback |
+| Ask the Match & innings summary | `GROQ_ANSWER_MODEL` | `openai/gpt-oss-120b` | Server computes facts; model only classifies/rephrases; regex digit check + fixed refusal on mismatch |
+| Chat moderation | `GROQ_MODERATION_MODEL` | `openai/gpt-oss-safeguard-20b` | Local blocklist first; `2500 ms` timeout; falls back to `openai/gpt-oss-20b` (`2000 ms`); fails closed (`503`) |
+
+### 2. Development assistance
+- AI coding assistance (Antigravity) was used to scaffold code, write unit/integration test suites, refine UI styling/assets (including `client/public/hero-stadium.jpg`), and draft documentation.
+- All endpoints, scoring rules, test results, and git history were verified directly with real commands against MongoDB Atlas, Redis Cloud, Groq, and local/browser runs.
+
 ## Documentation
 
 - [ARCHITECTURE.md](./ARCHITECTURE.md) — system design, replay algorithm, consistency guarantees, scaling limits
