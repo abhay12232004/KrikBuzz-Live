@@ -6,7 +6,7 @@ import { requireAuth } from '../middleware/requireAuth.js';
 import { optionalAuth } from '../middleware/optionalAuth.js';
 import { requireRole } from '../middleware/requireRole.js';
 import { validate } from '../middleware/validate.js';
-import { loadMatch } from '../middleware/loadMatch.js';
+import { loadMatch, loadMatchExists } from '../middleware/loadMatch.js';
 import { chatRateLimit } from '../middleware/chatRateLimit.js';
 import { asyncHandler } from '../utils/asyncHandler.js';
 import {
@@ -66,23 +66,23 @@ router.get('/', asyncHandler(listMatches));
 router.get('/:id', loadMatch, asyncHandler(getMatchDetail));
 router.get('/:id/balls', loadMatch, asyncHandler(getBallsSince));
 router.get('/:id/balls/before', loadMatch, asyncHandler(getBallsBefore));
-router.get('/:id/summaries', loadMatch, asyncHandler(getSummaries));
+router.get('/:id/summaries', loadMatchExists, asyncHandler(getSummaries));
 
 router.post(
   '/:id/predictions',
   requireAuth,
-  loadMatch,
+  loadMatchExists,
   validate(predictionSchema),
   asyncHandler(createPrediction)
 );
-router.get('/:id/predictions/me', requireAuth, loadMatch, asyncHandler(getMyPredictions));
-router.get('/:id/leaderboard', optionalAuth, loadMatch, asyncHandler(listLeaderboard));
+router.get('/:id/predictions/me', requireAuth, loadMatchExists, asyncHandler(getMyPredictions));
+router.get('/:id/leaderboard', optionalAuth, loadMatchExists, asyncHandler(listLeaderboard));
 
-router.get('/:id/chat', loadMatch, asyncHandler(listChatMessages));
+router.get('/:id/chat', loadMatchExists, asyncHandler(listChatMessages));
 router.post(
   '/:id/chat',
   requireAuth,
-  loadMatch,
+  loadMatchExists,
   validate(chatSchema),
   chatRateLimit,
   asyncHandler(postChatMessage)

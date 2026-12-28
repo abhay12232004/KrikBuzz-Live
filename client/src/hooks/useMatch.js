@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   getBallsBeforeApi,
   getBallsSinceApi,
@@ -36,19 +36,20 @@ export function useMatch(matchId, isAuthenticated) {
 
   const loadAuxiliary = useCallback(async () => {
     try {
-      const [lb, chat, sums] = await Promise.all([
+      const tasks = [
         getLeaderboardApi(matchId, 10),
         getChatApi(matchId),
         getSummariesApi(matchId)
-      ]);
+      ];
+      if (isAuthenticated) {
+        tasks.push(getMyPredictionsApi(matchId).catch(() => null));
+      }
+      const [lb, chat, sums, mine] = await Promise.all(tasks);
       setLeaderboard(lb.leaderboard || []);
       setLeaderboardMe(lb.me || null);
       setChatMessages(chat.messages || []);
       setSummaries(sums.summaries || []);
-      if (isAuthenticated) {
-        const mine = await getMyPredictionsApi(matchId).catch(() => null);
-        if (mine?.predictions) setMyPredictions(mine.predictions);
-      }
+      if (mine?.predictions) setMyPredictions(mine.predictions);
     } catch {
       // auxiliary failures should not break live score
     }
@@ -57,6 +58,8 @@ export function useMatch(matchId, isAuthenticated) {
   const loadInitial = useCallback(async () => {
     setLoading(true);
     setError('');
+    // Fire auxiliary requests in parallel with core match load; never block scoreboard/WS on them
+    const auxPromise = loadAuxiliary();
     try {
       const data = await getMatchApi(matchId);
       setMatch(data.match);
@@ -66,12 +69,12 @@ export function useMatch(matchId, isAuthenticated) {
       const map = mergeBalls(new Map(), data.recentBalls || []);
       setBallsMap(map);
       setHasOlder((data.recentBalls || []).length >= 30);
-      await loadAuxiliary();
     } catch {
       setError('Could not load match data.');
     } finally {
       setLoading(false);
     }
+    await auxPromise;
   }, [matchId, loadAuxiliary]);
 
   useEffect(() => {
@@ -252,7 +255,10 @@ export function useMatch(matchId, isAuthenticated) {
     }
   }, [isAuthenticated, matchId]);
 
-  const ballsDesc = [...ballsMap.values()].sort((a, b) => b.seq - a.seq);
+  const ballsDesc = useMemo(
+    () => [...ballsMap.values()].sort((a, b) => b.seq - a.seq),
+    [ballsMap]
+  );
 
   return {
     match,

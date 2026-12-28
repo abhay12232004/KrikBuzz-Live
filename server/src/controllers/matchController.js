@@ -7,7 +7,9 @@ import { serializeBall } from '../utils/serialize.js';
 import { AppError } from '../utils/AppError.js';
 
 export async function listMatches(_req, res) {
-  const docs = await Match.find().lean();
+  const docs = await Match.find()
+    .select('title simulator.status teams innings.battingTeam innings.runs innings.wickets innings.legalBalls lastSeq')
+    .lean();
   const matches = docs.map((m) => ({
     id: m._id,
     title: m.title,
@@ -26,18 +28,19 @@ export async function listMatches(_req, res) {
 
 export async function getMatchDetail(req, res) {
   const m = req.match;
-  const recentDocs = await Ball.find({ matchId: m._id })
-    .sort({ seq: -1 })
-    .limit(30)
-    .lean();
+  const [recentDocs, openWindow] = await Promise.all([
+    Ball.find({ matchId: m._id })
+      .sort({ seq: -1 })
+      .limit(30)
+      .lean(),
+    PredictionWindow.findOne({
+      matchId: m._id,
+      status: 'open'
+    })
+      .sort({ cycle: -1, innings: -1, over: 1 })
+      .lean()
+  ]);
   const recentBalls = recentDocs.reverse().map(serializeBall);
-
-  const openWindow = await PredictionWindow.findOne({
-    matchId: m._id,
-    status: 'open'
-  })
-    .sort({ cycle: -1, innings: -1, over: 1 })
-    .lean();
 
   const scoreboard = buildScoreAfter(m.innings, m.cycle, m.oversPerInnings);
 

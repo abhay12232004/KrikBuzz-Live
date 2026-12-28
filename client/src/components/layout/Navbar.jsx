@@ -13,7 +13,7 @@ export function Navbar() {
     }`;
 
   return (
-    <header className="sticky top-0 z-40 bg-surface/85 backdrop-blur-md border-b border-border surface-elevated">
+    <header className="sticky top-0 z-40 bg-surface/96 border-b border-border surface-elevated">
       <div className="max-w-[1280px] mx-auto px-4 md:px-6 lg:px-8 h-14 md:h-16 flex items-center justify-between gap-4">
         <Link to="/" aria-label="Krikbuzz Live home" className="shrink-0">
           <Logo />

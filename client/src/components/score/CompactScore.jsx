@@ -10,7 +10,7 @@ export function CompactScore({ scoreboard, connState }) {
         : 'bg-text-3';
 
   return (
-    <div className="md:hidden sticky top-14 z-30 -mx-4 px-4 py-2 bg-surface/95 backdrop-blur border-b border-border flex items-center justify-between gap-2">
+    <div className="md:hidden sticky top-14 z-30 -mx-4 px-4 py-2 bg-surface border-b border-border flex items-center justify-between gap-2">
       <div className="flex items-center gap-2 tabular-nums">
         <span className="font-display text-[20px] font-bold text-text">
           {scoreboard.battingTeam} {scoreboard.runs}/{scoreboard.wickets}

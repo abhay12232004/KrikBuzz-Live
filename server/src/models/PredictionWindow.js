@@ -21,6 +21,7 @@ const predictionWindowSchema = new Schema(
 );
 
 predictionWindowSchema.index({ matchId: 1, cycle: 1, innings: 1, over: 1 }, { unique: true });
+predictionWindowSchema.index({ matchId: 1, status: 1, cycle: -1, innings: -1, over: 1 });
 predictionWindowSchema.index({ status: 1 });
 
 export const PredictionWindow = mongoose.model('PredictionWindow', predictionWindowSchema);

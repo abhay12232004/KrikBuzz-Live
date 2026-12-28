@@ -16,6 +16,10 @@ function HeroArtwork() {
       <img
         src="/hero-stadium.jpg"
         alt="Night cricket stadium pitch and golden delivery under floodlights"
+        width="880"
+        height="495"
+        decoding="async"
+        fetchPriority="high"
         className="w-full h-full object-cover block"
       />
       <div
@@ -54,7 +58,7 @@ export function HomePage() {
 
   return (
     <div className="flex flex-col gap-8 lg:gap-10">
-      <section className="relative overflow-hidden bg-surface/80 backdrop-blur-md editorial-grid border card-marigold-glow rounded-[12px] p-6 lg:p-10">
+      <section className="relative overflow-hidden bg-surface/94 editorial-grid border card-marigold-glow rounded-[12px] p-6 lg:p-10">
         <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-7 flex flex-col gap-5">
             <div className="flex flex-wrap items-center gap-2">
@@ -141,7 +145,7 @@ export function HomePage() {
                 <Link
                   key={m.id}
                   to={`/match/${m.id}`}
-                  className="relative overflow-hidden group bg-surface/85 backdrop-blur-md border card-marigold-glow hover:bg-surface-2/60 rounded-[12px] p-5 lg:p-6 flex flex-col gap-4 transition-all duration-200"
+                  className="relative overflow-hidden group bg-surface/94 border card-marigold-glow hover:bg-surface-2/80 rounded-[12px] p-5 lg:p-6 flex flex-col gap-4 transition-colors duration-200"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex flex-wrap items-center gap-2">
