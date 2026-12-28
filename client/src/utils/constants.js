@@ -2,8 +2,18 @@ function deriveWsUrl(apiUrl) {
   return apiUrl.replace(/\/+$/, '').replace(/^https:/i, 'wss:').replace(/^http:/i, 'ws:');
 }
 
+function resolveWsUrl(rawWsUrl, apiUrl) {
+  const cleaned = (rawWsUrl || '').replace(/\/+$/, '');
+  const isLocalWs = /^wss?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(cleaned);
+  const isRemoteApi = !/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(apiUrl);
+  if (!cleaned || (isLocalWs && isRemoteApi)) {
+    return deriveWsUrl(apiUrl);
+  }
+  return cleaned;
+}
+
 export const API_URL = (import.meta.env.VITE_API_URL || 'http://localhost:4000').replace(/\/+$/, '');
-export const WS_URL = (import.meta.env.VITE_WS_URL || deriveWsUrl(API_URL)).replace(/\/+$/, '');
+export const WS_URL = resolveWsUrl(import.meta.env.VITE_WS_URL, API_URL);
 export const CONTACT_EMAIL = import.meta.env.VITE_CONTACT_EMAIL || 'contact@example.com';
 
 export const BUCKETS = ['0-5', '6-10', '11+'];
