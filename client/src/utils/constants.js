@@ -1,5 +1,9 @@
-export const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:4000';
-export const WS_URL = import.meta.env.VITE_WS_URL || 'ws://localhost:4000';
+function deriveWsUrl(apiUrl) {
+  return apiUrl.replace(/\/+$/, '').replace(/^https:/i, 'wss:').replace(/^http:/i, 'ws:');
+}
+
+export const API_URL = (import.meta.env.VITE_API_URL || 'http://localhost:4000').replace(/\/+$/, '');
+export const WS_URL = (import.meta.env.VITE_WS_URL || deriveWsUrl(API_URL)).replace(/\/+$/, '');
 export const CONTACT_EMAIL = import.meta.env.VITE_CONTACT_EMAIL || 'contact@example.com';
 
 export const BUCKETS = ['0-5', '6-10', '11+'];
